@@ -24,12 +24,12 @@ This directory defines the **Software Development Lifecycle (SDLC)** and deliver
 
 ## Current SDLC Stage Status
 
-|   # | SDLC Stage                  | Phase 1 Status (`v1.0.0` Waterfall)   | Authoritative Artifact Suite                                                                                                     |
-| --: | --------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-|   1 | **Planning**                | `Complete & Verified (6/6)`           | [`docs/plans/`](../plans/README.md) ([plan-verification.md](../plans/plan-verification.md))                                      |
-|   2 | **Requirements Analysis**   | `Complete & Verified (195 IDs)`       | [`docs/requirements/`](../requirements/README.md) ([requirements-verification.md](../requirements/requirements-verification.md)) |
-|   3 | **Design**                  | `Complete & Verified (100% Coverage)` | [`docs/design/`](../design/README.md) ([design-verification.md](../design/design-verification.md))                               |
-|   4 | **Implementation (Coding)** | `Next (Ready to Start)`               | Stage 0–6 code across `-gw`, `-bl`, `-shared`, `-web`, `-desktop`, `-mobile`, `-deploy`                                          |
-|   5 | **Testing**                 | `Pending Stage 4`                     | Full automated + manual verification suite against `v1.0.0` RC                                                                   |
-|   6 | **Deployment**              | `Pending Stage 5`                     | Verified `dev` -> `main` promotion, SemVer `v1.0.0` tags & release artifacts                                                     |
-|   7 | **Maintenance**             | `Pending Stage 6`                     | Monitoring, SLOs, patching, drills -> **Triggers Phase 2 Agile Transition**                                                      |
+|   # | SDLC Stage                  | Phase 1 Status (`v1.0.0` Waterfall)                | Authoritative Artifact Suite                                                                                                     |
+| --: | --------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+|   1 | **Planning**                | `Complete & Verified (6/6)`                        | [`docs/plans/`](../plans/README.md) ([plan-verification.md](../plans/plan-verification.md))                                      |
+|   2 | **Requirements Analysis**   | `Complete & Verified (195 IDs)`                    | [`docs/requirements/`](../requirements/README.md) ([requirements-verification.md](../requirements/requirements-verification.md)) |
+|   3 | **Design**                  | `Complete & Verified (100% Coverage)`              | [`docs/design/`](../design/README.md) ([design-verification.md](../design/design-verification.md))                               |
+|   4 | **Implementation (Coding)** | `In Progress — S0 (v0.0.1) & S1 (v0.1.0) Verified` | [Stage 1 Report](../design/stage-1-verification.md) + live code across all 7 submodules & root                                   |
+|   5 | **Testing**                 | `Pending Stage 4`                                  | Full automated + manual verification suite against `v1.0.0` RC                                                                   |
+|   6 | **Deployment**              | `Pending Stage 5`                                  | Verified `dev` -> `main` promotion, SemVer `v1.0.0` tags & release artifacts                                                     |
+|   7 | **Maintenance**             | `Pending Stage 6`                                  | Monitoring, SLOs, patching, drills -> **Triggers Phase 2 Agile Transition**                                                      |

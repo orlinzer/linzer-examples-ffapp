@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/out
+**/dist
+**/.git
+**/*.log
+coverage
+*.tgz
+linzer-examples-ffapp-desktop
+linzer-examples-ffapp-mobile
+linzer-examples-ffapp-deploy
+infra/nginx/certs/*.crt
+infra/nginx/certs/*.key
+infra/nginx/certs/*.pem
