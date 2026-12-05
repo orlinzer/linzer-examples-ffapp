@@ -25,7 +25,7 @@ flowchart LR
 
 1. **Dispatch (`run.sh`):** Extracts the first argument (`COMMAND`), shifts remaining arguments (`[args...]`), and executes `exec sh "${SCRIPTS_DIR}/${COMMAND}.sh" "$@"` when found.
 2. **Self-Documenting Help (`scripts/help.sh`):** Iterates over `"$SCRIPTS_DIR"/*.sh`, extracts `cmd_name` (basename without `.sh`), parses the line starting with `# DESC:`, and renders an aligned table of available commands.
-3. **Version Source of Truth (`VERSION.txt`):** Stores the root semantic version (`0.0.1`), read and updated atomically via `./run.sh version` and `./run.sh version-update <ver>`.
+3. **Version Source of Truth (`VERSION.txt`):** Stores the root semantic version (`0.1.0`), read and updated atomically via `./run.sh version` and `./run.sh version-update <ver>`.
 
 ---
 
@@ -37,28 +37,34 @@ flowchart LR
 > ./run.sh <command> [args...]
 > ```
 
-### 3.1 Active Baseline Commands
+### 3.1 Active Commands (`14` Live Scripts)
 
-| Command              | Usage Example                                         | Description                                                                                                  |
-| -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **`help`**           | `./run.sh help`                                       | Dynamically lists all commands in `scripts/` alongside their `# DESC:` summaries.                            |
-| **`version`**        | `./run.sh version`                                    | Prints the current project version from root `VERSION.txt`.                                                  |
-| **`version-update`** | `./run.sh version-update 0.1.0`                       | Updates the version stored in root `VERSION.txt`.                                                            |
-| **`validate-md`**    | `./run.sh validate-md` / `./run.sh validate-md --fix` | Checks (or `--fix` formats) Markdown files across the repository using Prettier.                             |
-| **`validate-sh`**    | `./run.sh validate-sh`                                | Runs POSIX syntax validation (`sh -n`) and `shellcheck` (when installed) across `run.sh` and `scripts/*.sh`. |
-| **`git-hooks-init`** | `./run.sh git-hooks-init`                             | Configures Git `core.hooksPath` to `.githooks` and marks hook scripts executable.                            |
+| Command              | Usage Example                                         | Description                                                                                                                                           |
+| -------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`help`**           | `./run.sh help`                                       | Dynamically lists all commands in `scripts/` alongside their `# DESC:` summaries.                                                                     |
+| **`version`**        | `./run.sh version`                                    | Prints the current project version from root `VERSION.txt`.                                                                                           |
+| **`version-update`** | `./run.sh version-update 0.2.0`                       | Updates the version stored in root `VERSION.txt`.                                                                                                     |
+| **`build`**          | `./run.sh build`                                      | Builds shared `@ffapp/*` packages in `-shared` and all Docker Compose images.                                                                         |
+| **`start`**          | `./run.sh start [--profile observability]`            | Generates dev TLS certs (if missing) and starts the Docker Compose stack with `--build --wait`.                                                       |
+| **`stop`**           | `./run.sh stop [--profile observability]`             | Stops and removes the Docker Compose stack cleanly.                                                                                                   |
+| **`restart`**        | `./run.sh restart`                                    | Runs `stop` followed by `start`.                                                                                                                      |
+| **`seed`**           | `./run.sh seed`                                       | Applies PostgreSQL migrations (`scripts/migrate.ts`) and runs the idempotent 6-persona seed (`scripts/seed.ts`) in `-bl`.                             |
+| **`test`**           | `./run.sh test`                                       | Runs `npm run verify` (build/typecheck/`depcruise`/tests) across all 6 TypeScript submodules.                                                         |
+| **`verify-ram`**     | `./run.sh verify-ram`                                 | Measures live base Compose container RSS memory and enforces the `<= 2048 MiB` ceiling (`NFR-PERF-002`).                                              |
+| **`deploy-lint`**    | `./run.sh deploy-lint`                                | Validates Kubernetes Helm 3 umbrella chart via `helm lint --strict` and `kubeconform -strict` (falls back to Docker if CLI tools are absent locally). |
+| **`validate-md`**    | `./run.sh validate-md` / `./run.sh validate-md --fix` | Checks (or `--fix` formats) Markdown files across the repository using Prettier.                                                                      |
+| **`validate-sh`**    | `./run.sh validate-sh`                                | Runs POSIX syntax validation (`sh -n`) and `shellcheck` (when installed) across `run.sh` and `scripts/*.sh`.                                          |
+| **`git-hooks-init`** | `./run.sh git-hooks-init`                             | Configures Git `core.hooksPath` to `.githooks` and marks hook scripts executable.                                                                     |
 
-### 3.2 Planned Implementation Commands (`Stage 1` – `Stage 6`)
+### 3.2 Planned Commands (`Stage 2` – `Stage 6`)
 
-As the Docker Compose stack, 7 implementation submodules (`-gw`, `-bl`, `-shared`, `-web`, `-desktop`, `-mobile`, `-deploy`), and operational scripts are introduced during **SDLC Stage 4 (Implementation)**, thin command adapters under `scripts/` expose every workflow uniformly through `./run.sh`:
+As additional operational automation is introduced in upcoming stages under **SDLC Stage 4 (Implementation)**, thin command adapters under `scripts/` will expose them uniformly through `./run.sh`:
 
-| Stage           | Command                                     | Purpose                                                                                                                                                                              |
-| --------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Stage 1`       | `start`, `stop`, `restart`                  | Manage the local Docker Compose stack (`base` or opt-in `--profile observability\|ai\|rtc\|security`).                                                                               |
-| `Stage 1`       | `build`, `rebuild`, `clean`                 | Build or cleanly reset local container images and generated workspace artifacts.                                                                                                     |
-| `Stage 1`       | `test`, `seed`, `verify-ram`, `deploy-lint` | Run cross-repo test suites, `-bl` 6-persona seeding (`TEC-003`), `<= 2 GB` base RAM verification (`NFR-PERF-002`), and `-deploy` `helm lint` / `kubeconform` validation (`TEC-025`). |
-| `Stage 2` / `4` | `rotate-jwks`                               | Execute JWKS signing-key rollover and optional `--break-glass` session revocation (`NFR-SEC-004`, `TEC-015`).                                                                        |
-| `Stage 6`       | `backup`, `restore`                         | Execute encrypted `pg_dump` (`age`) backups and `< 60s` automated restore drills (`NFR-REL-003`, `TEC-015`).                                                                         |
+| Stage           | Command             | Purpose                                                                                                       |
+| --------------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Stage 2+`      | `rebuild`, `clean`  | Cleanly prune and rebuild local container images and generated workspace build caches.                        |
+| `Stage 2` / `4` | `rotate-jwks`       | Execute JWKS signing-key rollover and optional `--break-glass` session revocation (`NFR-SEC-004`, `TEC-015`). |
+| `Stage 6`       | `backup`, `restore` | Execute encrypted `pg_dump` (`age`) backups and `< 60s` automated restore drills (`NFR-REL-003`, `TEC-015`).  |
 
 ---
 

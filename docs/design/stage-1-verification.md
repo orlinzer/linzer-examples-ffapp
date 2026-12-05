@@ -73,4 +73,13 @@ Executed `./run.sh test` across all 6 TypeScript repositories (`6` builds/typech
 
 ## 4. Stage 0 & Stage 1 Requirement Exit Gate (`v0.1.0`)
 
-Verified complete & passing for Stage 0 (`ADR-001`–`ADR-008`, 7 submodules on `main`/`dev`) and Stage 1 (`ARC-001`–`005`, `015`–`018`, `FR-COMP-009`, `NFR-A11Y-001`, `NFR-I18N-001`, `NFR-PERF-002`, `NFR-PRV-001`, `NFR-REL-001`, `NFR-REL-004`, `NFR-SEC-017`, `TEC-001`–`006`, `TEC-010`, `TEC-011`, `TEC-014`, `TEC-016`, `TEC-024`, `TEC-025`). Cleared to proceed to **Stage 2 (`v0.2.0` — Identity, Sessions, RBAC & Account Lifecycle)**.
+All **177** implementation requirements are tracked individually in [implementation-status.md](../requirements/implementation-status.md) and inside the `Status` column of each specification table in [`docs/requirements/`](../requirements/README.md):
+
+- **Fully Implemented (`14` requirements — `Implemented (v0.1.0)`):**
+  - `FR-COMP-009`
+  - `NFR-SEC-017`, `NFR-PERF-002`
+  - `ARC-001`, `ARC-003`, `ARC-004`, `ARC-015`, `ARC-017`, `ARC-018`
+  - `TEC-001`, `TEC-002`, `TEC-004`, `TEC-024`, `TEC-025`
+- **Live Stage 1 Foundations (`42` requirements — `Partial (v0.1.0 -> S2–S8)`):** `FR-UX-008`, `FR-UX-027`, `FR-SUP-003`, `FR-SUP-005`; `NFR-SEC-001`, `003`, `005`–`012`, `NFR-PRV-001`, `003`, `NFR-A11Y-001`, `NFR-I18N-001`, `NFR-PERF-003`, `NFR-REL-001`, `004`, `NFR-OBS-001`, `002`; `ARC-002`, `005`, `008`, `011`, `014`, `016`; `TEC-003`, `005`–`007`, `009`–`012`, `014`, `016`, `021`–`023` (see exact code/test evidence and remaining target stages in [implementation-status.md](../requirements/implementation-status.md)).
+
+Cleared to proceed to **Stage 2 (`v0.2.0` — Identity, Sessions, RBAC & Account Lifecycle)**.

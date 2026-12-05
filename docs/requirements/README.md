@@ -13,6 +13,7 @@ This directory contains the **Requirements** for **Linzer Examples Full Featured
 | [non-functional-requirements.md](./non-functional-requirements.md)                   | Quantifiable quality attributes — security, privacy, compliance, performance, reliability, observability, accessibility, and i18n.                | `NFR-*`          |
 | [architectural-technical-requirements.md](./architectural-technical-requirements.md) | Structural architecture boundaries, hexagonal ports, multi-repo contracts, local $0 infrastructure, CI/CD, and OS/store technical specifications. | `ARC-*`, `TEC-*` |
 | [requirements-verification.md](./requirements-verification.md)                       | Verification results covering conflicts, duplications, taxonomy, ISO/IEC/IEEE 29148 quality criteria, and end-to-end traceability.                | Audit Report     |
+| [implementation-status.md](./implementation-status.md)                               | Live per-requirement implementation tracker (`14` Implemented, `42` Partial, `121` Planned at `v0.1.0`) linked to code and Stage 1 tests.         | Status Tracker   |
 
 ---
 
@@ -25,6 +26,14 @@ This directory contains the **Requirements** for **Linzer Examples Full Featured
 - **`NFR-<ATTR>-NNN`** — Non-Functional Requirement (_how well / constraints_ — measurable quality standards across 7 attributes: `SEC`, `PRV`, `PERF`, `REL`, `OBS`, `A11Y`, `I18N`).
 - **`ARC-NNN`** — Architectural Requirement (_structure_ — system boundaries, hexagonal ports, isolation, and data-flow topologies).
 - **`TEC-NNN`** — Technical & Operational Requirement (_concrete tooling & artifacts_ — repos, Compose profiles, manifests, CI jobs, libraries, and runbooks).
+
+### Implementation Status Legend
+
+Every requirement row in the tables across this directory carries a live `Status` column synchronized with [implementation-status.md](./implementation-status.md):
+
+- **`Implemented (v0.1.0)`** — Complete requirement verified in Stage 0–1 (`v0.1.0`).
+- **`Partial (v0.1.0 -> SX)`** — Working Stage 1 foundation live and verified in `v0.1.0`; remaining criteria ship in Stage `X` (`S2`–`S8`).
+- **`Planned (SX)`** — Designed in [`docs/design/`](../design/README.md) (`100%` coverage); scheduled for implementation in Stage `X` per [roadmap.md](../plans/roadmap.md).
 
 ### Priority Classification (MoSCoW)
 
