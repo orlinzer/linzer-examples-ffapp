@@ -1,0 +1,28 @@
+[submodule "linzer-examples-ffapp-shared"]
+	path = linzer-examples-ffapp-shared
+	url = https://github.com/orlinzer/linzer-examples-ffapp-shared.git
+	branch = dev
+[submodule "linzer-examples-ffapp-bl"]
+	path = linzer-examples-ffapp-bl
+	url = https://github.com/orlinzer/linzer-examples-ffapp-bl.git
+	branch = dev
+[submodule "linzer-examples-ffapp-gw"]
+	path = linzer-examples-ffapp-gw
+	url = https://github.com/orlinzer/linzer-examples-ffapp-gw.git
+	branch = dev
+[submodule "linzer-examples-ffapp-web"]
+	path = linzer-examples-ffapp-web
+	url = https://github.com/orlinzer/linzer-examples-ffapp-web.git
+	branch = dev
+[submodule "linzer-examples-ffapp-desktop"]
+	path = linzer-examples-ffapp-desktop
+	url = https://github.com/orlinzer/linzer-examples-ffapp-desktop.git
+	branch = dev
+[submodule "linzer-examples-ffapp-mobile"]
+	path = linzer-examples-ffapp-mobile
+	url = https://github.com/orlinzer/linzer-examples-ffapp-mobile.git
+	branch = dev
+[submodule "linzer-examples-ffapp-deploy"]
+	path = linzer-examples-ffapp-deploy
+	url = https://github.com/orlinzer/linzer-examples-ffapp-deploy.git
+	branch = dev

@@ -3,13 +3,18 @@ node_modules/
 dist/
 build/
 out/
+.next/
 target/
 coverage/
+*.tgz
 
 # Environment & secrets
 .env
 .env.*
 !.env.example
+infra/nginx/certs/*.crt
+infra/nginx/certs/*.key
+infra/nginx/certs/*.pem
 
 # OS files
 .DS_Store
