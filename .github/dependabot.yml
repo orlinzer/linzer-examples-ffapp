@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /infra/postgres
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /infra/minio
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /linzer-examples-ffapp-shared
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /linzer-examples-ffapp-bl
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /linzer-examples-ffapp-gw
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /linzer-examples-ffapp-web
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /linzer-examples-ffapp-desktop
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /linzer-examples-ffapp-mobile
+    schedule:
+      interval: weekly

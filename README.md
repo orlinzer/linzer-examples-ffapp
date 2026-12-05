@@ -4,7 +4,7 @@
 
 Full-featured, multi-platform reference application (**Linzer Hub**) showcasing production software engineering across architecture, hexagonal boundaries, automated verification, security, observability, CI/CD, and developer experience on a **\$0 local budget**.
 
-**Status:** **Stage 0 (`v0.0.1`) & Stage 1 (`v0.1.0` — Walking Skeleton) Complete & Verified** — [ADRs (`ADR-001`–`008`)](./docs/adr/README.md), [SDLC Workflow](./docs/workflow/sdlc.md), [Planning](./docs/plans/README.md), [Requirements (`195` IDs)](./docs/requirements/README.md), [System Design (`70` `DES-*` specs)](./docs/design/README.md), and the live 7-submodule Walking Skeleton ([Stage 1 Report](./docs/design/stage-1-verification.md)) are verified green (`292.59 MiB` live base RSS vs. `2,048 MiB` ceiling) — ready for **Stage 2 (`v0.2.0`)**.
+**Status:** **Stage 0 (`v0.0.1`), Stage 1 (`v0.1.0`), and Stage 2 (`v0.2.0` — Identity, Sessions, RBAC & Account Lifecycle) Complete & Verified** — [ADRs (`ADR-001`–`008`)](./docs/adr/README.md), [SDLC Workflow](./docs/workflow/sdlc.md), [Planning](./docs/plans/README.md), [Requirements (`195` IDs)](./docs/requirements/README.md), [System Design (`70` `DES-*` specs)](./docs/design/README.md), and the live Stage 2 stack ([Stage 2 Report](./docs/design/stage-2-verification.md)) are verified green (`327.63 MiB` live base RSS vs. `2,048 MiB` ceiling) — ready for **Stage 3 (`v0.3.0`)**.
 
 ---
 
@@ -42,7 +42,7 @@ cd linzer-examples-ffapp
 ./run.sh seed
 ```
 
-Open **[https://localhost:8443](https://localhost:8443)** (accept the auto-generated self-signed local certificate) to inspect the live Next.js SSR dashboard, toggle **Dark / Light** theme and **EN (LTR) / HE (RTL)** layout, and probe live backend readiness.
+Open **[https://localhost:8443](https://localhost:8443)** (accept the auto-generated self-signed local certificate) to inspect the live Next.js SSR dashboard, sign in with any seeded persona (`pro@linzerhub.local` / `Password123!`) or register/verify via TOTP/Guest/Mock OIDC, trigger async GDPR CSV exports, manage active sessions, toggle **Dark / Light** theme and **EN (LTR) / HE (RTL)** layout, and visit **`/account-deletion`**.
 
 ### Key Local Entry Points
 
@@ -111,7 +111,7 @@ Architectural choices are recorded formally in [`docs/adr/`](./docs/adr/README.m
 | **Local Development**    | [Dev, Clients & Deploy](./docs/usage/local-development.md)                         | Submodule workflow, OpenAPI codegen, host dev, Desktop/Mobile, Helm |
 | **Workflow & Scripts**   | [SDLC](./docs/workflow/sdlc.md) · [Scripts](./docs/workflow/scripts-convention.md) | 7-stage SDLC model and `./run.sh` CLI contract                      |
 | **Planning & Reqs**      | [Plans](./docs/plans/README.md) · [Requirements](./docs/requirements/README.md)    | Scope, `$0` budget, roadmap (`v0.0.1`–`v1.0.0`), `195` requirements |
-| **System Design & ADRs** | [Design](./docs/design/README.md) · [ADRs](./docs/adr/README.md)                   | `70` `DES-*` specs, Stage 1 verification, `ADR-001`–`008`           |
+| **System Design & ADRs** | [Design](./docs/design/README.md) · [ADRs](./docs/adr/README.md)                   | `70` `DES-*` specs, Stage 1 & Stage 2 verification, `ADR-001`–`008` |
 
 ---
 

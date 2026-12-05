@@ -153,7 +153,7 @@ services:
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 4100
-      APP_VERSION: ${APP_VERSION:-0.1.0}
+      APP_VERSION: ${APP_VERSION:-0.2.0}
       DATABASE_URL: postgres://${APP_DB_USER:-ffapp_app}:${APP_DB_PASSWORD:-ffapp_app_dev_secret}@pgbouncer:6432/${POSTGRES_DB:-ffapp}
       DATABASE_ADMIN_URL: postgres://${POSTGRES_USER:-ffapp}:${POSTGRES_PASSWORD:-ffapp_dev_secret}@postgres:5432/${POSTGRES_DB:-ffapp}
       REDIS_URL: redis://redis:6379
@@ -161,6 +161,11 @@ services:
       MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
       MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin_dev_secret}
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-linzer-ffapp-internal-dev-token-change-me}
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      APP_ENCRYPTION_KEY_V1: ${APP_ENCRYPTION_KEY_V1:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+      APP_PUBLIC_BASE_URL: ${APP_PUBLIC_BASE_URL:-https://localhost:8443}
+      SMS_ALLOWED_COUNTRIES: ${SMS_ALLOWED_COUNTRIES:-US,IL,GB,DE,CA,FR,AU}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     depends_on:
       pgbouncer:
@@ -168,6 +173,8 @@ services:
       redis:
         condition: service_healthy
       minio:
+        condition: service_healthy
+      mailpit:
         condition: service_healthy
     healthcheck:
       test:
@@ -192,7 +199,7 @@ services:
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 4000
-      APP_VERSION: ${APP_VERSION:-0.1.0}
+      APP_VERSION: ${APP_VERSION:-0.2.0}
       BL_BASE_URL: http://bl:4100
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-linzer-ffapp-internal-dev-token-change-me}
       REDIS_URL: redis://redis:6379
@@ -228,7 +235,7 @@ services:
     mem_limit: 320m
     environment:
       NODE_ENV: production
-      APP_VERSION: ${APP_VERSION:-0.1.0}
+      APP_VERSION: ${APP_VERSION:-0.2.0}
       GATEWAY_INTERNAL_URL: http://gw:4000
       NEXT_PUBLIC_API_BASE_URL: ""
     ports:
