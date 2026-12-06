@@ -8,7 +8,7 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ## Table of Contents
 
-1. [What Is Available Today (`v0.2.0`)](#1-what-is-available-today-v020)
+1. [What Is Available Today (`v0.3.0`)](#1-what-is-available-today-v030)
 2. [Prerequisites](#2-prerequisites)
 3. [Quickstart (5 Minutes)](#3-quickstart-5-minutes)
 4. [Services, Ports & Endpoints Reference](#4-services-ports--endpoints-reference)
@@ -20,14 +20,18 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ---
 
-## 1. What Is Available Today (`v0.2.0`)
+## 1. What Is Available Today (`v0.3.0`)
 
-The project is currently at **Stage 2 (`v0.2.0` — Identity, Sessions, RBAC & Account Lifecycle)**:
+The project is currently at **Stage 3 (`v0.3.0` — Core Workspace UX, Multi-Tenancy, Media & Real-Time)**:
 
-- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443`), Next.js 15 App Router SSR Web UI (`-web`), public NestJS + Fastify Gateway (`-gw` with Ed25519 JWKS verification, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with BullMQ worker, Argon2id, Mailpit SMTP & AES-256-GCM encryption), PgBouncer + PostgreSQL 17 (`pgvector` + PostGIS), Redis 7.4, MinIO S3-compatible object storage, and Mailpit SMTP/Webmail.
-- **Interactive Web & Desktop Capabilities Today:** Server-side rendered status & architecture dashboard plus full interactive **Identity & Account Panel** (`AuthAccountPanel` on [https://localhost:8443](https://localhost:8443) and [https://localhost:8443/account-deletion](https://localhost:8443/account-deletion)) supporting seeded/new account sign-in & registration, Mock OIDC PKCE, Guest session + atomic migration, TOTP MFA enrollment, active sessions & `Sign Out Everywhere`, async BullMQ GDPR CSV export, cross-tab Web logout sync, zero-flash **Dark / Light** theme switching, and **English (`en`, LTR) / Hebrew (`he`, RTL)** UI toggle.
-- **Native Desktop, Mobile & Cloud Ready:** Hardened Electron 35 desktop client (`-desktop` with `safeStorage` + scoped purge), Expo SDK 52 React Native mobile client (`-mobile` with `@ffapp/core` session store), and Helm 3 umbrella chart + ArgoCD/Flux GitOps manifests (`-deploy`).
-- **Roadmap Note:** Core Workspace UX, Multi-Tenancy, Media uploads, Billing, Realtime WebSockets, AI RAG, and scheduled ops roll out incrementally across **Stage 3 (`v0.3.0`) – Stage 6 (`v1.0.0`)** per [the Staged Roadmap](../plans/roadmap.md).
+- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443` + `wss://localhost:8443/ws`), Next.js 15 App Router SSR Web UI (`-web`), public NestJS + Fastify Gateway (`-gw` with Ed25519 JWKS verification, `Idempotency-Key`, `ETag`/`If-Match`, WebSocket/SSE fanout, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with BullMQ `exports`/`media-scan`/`imports` workers, Postgres RLS, Argon2id, Mailpit SMTP & AES-256-GCM encryption), PgBouncer + PostgreSQL 17 (`pgvector` + PostGIS), Redis 7.4, MinIO S3-compatible object storage, and Mailpit SMTP/Webmail.
+- **Interactive Web & Desktop Capabilities Today:** Server-side rendered public showcase ([https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)), System Admin Console ([https://localhost:8443/admin](https://localhost:8443/admin)), **Workspace Hub (`WorkspaceHubPanel`)**, **Identity & Account Panel (`AuthAccountPanel`)**, and `/account-deletion` supporting:
+  - Multi-tenant workspaces, expiring invites, PostgreSQL RLS tenant isolation & partition-immutable HMAC hash-chained audit logs (`audit_logs`)
+  - Markdown/Sanitized items, keyset cursor pagination, `tsvector` full-text search, saved search presets, `ETag` `412` optimistic locking, threaded comments, emoji reactions, author follows & soft-delete Trash/Restore
+  - Quarantined MinIO media uploads with JPEG EXIF metadata stripping, BlurHash generation, async EICAR malware scan blocking, server-side PDF exports (`application/pdf`) & async CSV bulk imports
+  - Authenticated `/ws` WebSocket & SSE real-time events, `Ctrl/Cmd+K` command palette, What's New changelog, regional date/currency/timezone settings, cross-tab theme & logout sync (`BroadcastChannel`), Light/Dark theme, and `en`/`he` RTL language toggle.
+- **Native Desktop, Mobile & Cloud Ready:** Hardened Electron 35 desktop client (`-desktop` with `safeStorage`, native file dialog IPC & `WorkspaceHubPanel`), Expo SDK 52 React Native mobile client (`-mobile` with `@ffapp/core` offline workspace cache & regional formatters), and Helm 3 umbrella chart + ArgoCD/Flux GitOps manifests (`-deploy`).
+- **Roadmap Note:** Security Hardening, Notifications, Compliance, SEO/PWA, Billing, Observability, AI RAG, and WebRTC rooms roll out incrementally across **Stage 4 (`v0.4.0`) – Stage 8 (`v1.2.0`)** per [the Staged Roadmap](../plans/roadmap.md).
 
 ---
 
@@ -84,15 +88,18 @@ This runs two steps automatically:
 ./run.sh seed
 ```
 
-Inside the `-bl` container, this executes `npx tsx scripts/migrate.ts` followed by `npx tsx scripts/seed.ts`, applying `0001_stage1_init.sql` and `0002_stage2_identity.sql` (identity, sessions, MFA, WebAuthn, verification tokens, and export jobs tables) and seeding the 6 reference personas, 2 workspaces, 3 billing plans, 4 feature flags, and 2 legal documents. Running `./run.sh seed` multiple times is safe and idempotent.
+Inside the `-bl` container, this executes `npx tsx scripts/migrate.ts` followed by `npx tsx scripts/seed.ts`, applying `0001_stage1_init.sql`, `0002_stage2_identity.sql`, and `0003_stage3_workspace_core.sql` (workspaces/invites, RLS `items` with `tsvector`, comments, reactions, activities, media assets, saved searches, follows, and range-partitioned `audit_logs`) and seeding the 6 reference personas, 2 workspaces, 3 starter items, 3 billing plans, 4 feature flags, and 2 legal documents. Running `./run.sh seed` multiple times is safe and idempotent.
 
 ### 3.5 Open the Application
 
 Open the primary TLS entrypoint in your browser:
 
-- **Primary URL:** [https://localhost:8443](https://localhost:8443) (and public account deletion URL at `https://localhost:8443/account-deletion`)
+- **Primary URL:** [https://localhost:8443](https://localhost:8443)
+- **Public SSR Showcase Hub:** [https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)
+- **System Admin Console:** [https://localhost:8443/admin](https://localhost:8443/admin) (sign in with `admin@linzerhub.local` / `Password123!`)
+- **Public Account Deletion:** [https://localhost:8443/account-deletion](https://localhost:8443/account-deletion)
 
-Because local development uses a self-signed certificate generated by `infra/nginx/certs/generate-dev-certs.sh`, your browser will show a one-time certificate warning; proceed past the warning to view **Linzer Hub** and sign in with any seeded persona (for example `pro@linzerhub.local` / `Password123!`).
+Because local development uses a self-signed certificate generated by `infra/nginx/certs/generate-dev-certs.sh`, your browser will show a one-time certificate warning; proceed past the warning to view **Linzer Hub** and sign in with any seeded persona (for example `pro@linzerhub.local` / `Password123!`, or press `Ctrl/Cmd+K` to open the workspace command palette).
 
 > **Important:** Use `https://localhost:8443` rather than `http://localhost:3000` when testing interactive **Refresh** button clicks in the browser. On `https://localhost:8443`, Nginx proxies `/`, `/api/*`, `/readyz`, `/ws`, and `/.well-known/*` on the same origin. On direct `http://127.0.0.1:3000`, server-side rendering works via internal Docker networking (`GATEWAY_INTERNAL_URL=http://gw:4000`), while browser-initiated `GET /api/v1/meta` calls expect a same-origin proxy (or explicit `NEXT_PUBLIC_API_BASE_URL` when running Next.js directly on your host).
 
@@ -181,7 +188,13 @@ curl -sk "https://localhost:8443/api/v1/workspaces/00000000-0000-7000-8000-00000
 # 8. RFC 9457 Problem Details error envelope (expect HTTP 404 application/problem+json)
 curl -isk https://localhost:8443/api/v1/does-not-exist
 
-# 9. Public Account Deletion page & Direct Next.js Web frontend health probe
+# 9. Stage 3 Public Hub SSR, Admin Console & Workspaces smoke checks
+curl -sk -I https://localhost:8443/hub/linzer-public-showcase | head -n 5
+curl -sk "https://localhost:8443/api/v1/workspaces/00000000-0000-7000-8000-000000000201/items?limit=10" \
+  -H "authorization: Bearer $TOKEN"
+curl -sk https://localhost:8443/api/v1/changelog | head -n 20
+
+# 10. Public Account Deletion page & Direct Next.js Web frontend health probe
 curl -sk -I https://localhost:8443/account-deletion | head -n 5
 curl -sS http://127.0.0.1:3000/api/health
 ```
@@ -265,14 +278,15 @@ When complete, check Prometheus at [http://127.0.0.1:9090](http://127.0.0.1:9090
 
 All configurable runtime variables live in [`.env.example`](../../.env.example). Create `.env` in the repository root if you need non-default values:
 
-- **App Runtime:** `NODE_ENV` (`development`), `APP_VERSION` (`0.2.0`), `LOG_LEVEL` (`info`).
+- **App Runtime:** `NODE_ENV` (`development`), `APP_VERSION` (`0.3.0`), `LOG_LEVEL` (`info`).
 - **Host Port Overrides (bound to `127.0.0.1`):** `HTTPS_PORT` (`8443`), `WEB_PORT` (`3000`), `GATEWAY_PORT` (`4000`), `POSTGRES_PORT` (`5432`), `PGBOUNCER_PORT` (`6432`), `REDIS_PORT` (`6379`), `MINIO_API_PORT` (`9000`), `MINIO_CONSOLE_PORT` (`9001`), `MAILPIT_UI_PORT` (`8025`), `MAILPIT_SMTP_PORT` (`1025`), `GRAFANA_PORT` (`3001`), `PROMETHEUS_PORT` (`9090`), `OLLAMA_PORT` (`11434`), `LIVEKIT_PORT` (`7880`), `TURN_PORT` (`3478`).
 - **PostgreSQL & PgBouncer:**
   - `POSTGRES_DB` (`ffapp`), `POSTGRES_USER` (`ffapp`), `POSTGRES_PASSWORD` (`ffapp_dev_secret`) — superuser credentials used for migrations (`DATABASE_ADMIN_URL`).
   - `APP_DB_USER` (`ffapp_app`), `APP_DB_PASSWORD` (`ffapp_app_dev_secret`) — least-privilege runtime role used by `bl` through PgBouncer (`DATABASE_URL`).
 - **Object Store:** `MINIO_ACCESS_KEY` (`minioadmin`), `MINIO_SECRET_KEY` (`minioadmin_dev_secret`).
-- **Gateway <-> Business Logic Trust & CORS:**
+- **Gateway <-> Business Logic Trust, Audit & CORS:**
   - `INTERNAL_SERVICE_TOKEN` — shared service-to-service header secret (min 16 characters; replace outside local dev).
+  - `AUDIT_HMAC_SECRET` — HMAC-SHA256 key used to sign chained `audit_logs` rows (`linzer-ffapp-audit-hmac-dev-only` in dev; replace in production).
   - `CORS_ALLOWED_ORIGINS` — comma-separated origins allowed by `-gw` (`https://localhost:8443,http://127.0.0.1:3000,http://127.0.0.1:5173` by default).
 
 ---
