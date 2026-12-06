@@ -1,0 +1,10 @@
+title = "Linzer Hub Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow documented sequential dev placeholder hex string from historical .env.example commit"
+regexes = [
+  '''0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'''
+]
