@@ -8,7 +8,7 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ## Table of Contents
 
-1. [What Is Available Today (`v0.4.0`)](#1-what-is-available-today-v040)
+1. [What Is Available Today (`v0.5.0`)](#1-what-is-available-today-v050)
 2. [Prerequisites](#2-prerequisites)
 3. [Quickstart (5 Minutes)](#3-quickstart-5-minutes)
 4. [Services, Ports & Endpoints Reference](#4-services-ports--endpoints-reference)
@@ -20,14 +20,14 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ---
 
-## 1. What Is Available Today (`v0.4.0`)
+## 1. What Is Available Today (`v0.5.0`)
 
-The project is currently at **Stage 4 (`v0.4.0` — Security Hardening, Notifications, Compliance, Support, SEO & PWA)**:
+The project is currently at **Stage 5 (`v0.5.0` — Monetization, Quotas & Optional Ad-Policy Reference Flows)**:
 
-- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443` with HSTS + `Permissions-Policy`, plus `wss://localhost:8443/ws`), Next.js 15 App Router SSR Web UI & PWA (`-web` with per-request nonce `Content-Security-Policy`, `/sw.js`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`), public NestJS + Fastify Gateway (`-gw` with Ed25519 JWKS verification, `Idempotency-Key`, `ETag`/`If-Match`, WebSocket/SSE fanout, RFC 8594 deprecation headers, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with BullMQ `exports`/`media-scan`/`imports`/`webhooks` workers, Postgres RLS, Argon2id, Mailpit SMTP with RFC 8058 headers & AES-256-GCM encryption), PgBouncer + PostgreSQL 17, Redis 7.4, MinIO, and Mailpit.
-- **Interactive Web & Desktop Capabilities Today:** Public showcase ([https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)), Help & FAQ ([https://localhost:8443/help](https://localhost:8443/help)), Public Status ([https://localhost:8443/status](https://localhost:8443/status)), Legal & OSS routes (`/privacy`, `/terms`, `/imprint`, `/licenses`), System Admin Console ([https://localhost:8443/admin](https://localhost:8443/admin) with Users/Workspaces, Audit Logs, **Moderation Queue** & **DLQ Replay**), **Workspace Hub (`WorkspaceHubPanel`)**, **Notification Center**, **Compliance & Support Panel**, **Equal-Weight Cookie Consent Banner**, **Identity & Account Panel (`AuthAccountPanel`)**, and `/account-deletion`.
-- **Native Desktop, Mobile & Cloud Ready:** Hardened Electron 35 desktop client (`-desktop`), Expo SDK 52 React Native mobile client (`-mobile` with ATS/NSC hardening & permission rationale copy), break-glass JWKS rotation ([break-glass-key-rotation.md](../operations/break-glass-key-rotation.md)) & email deliverability docs ([email-deliverability.md](../operations/email-deliverability.md)), and Helm 3 umbrella chart + ArgoCD/Flux GitOps manifests (`-deploy`).
-- **Roadmap Note:** Monetization, Quotas, Observability, AI RAG, and WebRTC rooms roll out incrementally across **Stage 5 (`v0.5.0`) – Stage 8 (`v1.2.0`)** per [the Staged Roadmap](../plans/roadmap.md).
+- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443` with HSTS + `Permissions-Policy`, plus `wss://localhost:8443/ws`), Next.js 15 App Router SSR Web UI & PWA (`-web` with per-request nonce `Content-Security-Policy`, `/billing`, `/sw.js`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`), public NestJS + Fastify Gateway (`-gw` with Ed25519 JWKS verification, `Idempotency-Key`, `ETag`/`If-Match`, WebSocket/SSE fanout, billing/webhook/SSV routes, `/ads.txt` & `/app-ads.txt`, RFC 8594 deprecation headers, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with unified 9-state billing machine, extensible usage-quota meters, signed test ad SSV, BullMQ `exports`/`media-scan`/`imports`/`webhooks` workers, Postgres RLS, Argon2id, Mailpit SMTP with RFC 8058 headers & AES-256-GCM encryption), PgBouncer + PostgreSQL 17, Redis 7.4, MinIO, and Mailpit.
+- **Interactive Web & Desktop Capabilities Today:** Plans & Billing Policy ([https://localhost:8443/billing](https://localhost:8443/billing)), Public showcase ([https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)), Help & FAQ ([https://localhost:8443/help](https://localhost:8443/help)), Public Status ([https://localhost:8443/status](https://localhost:8443/status)), Legal & OSS routes (`/privacy`, `/terms`, `/imprint`, `/licenses`), System Admin Console ([https://localhost:8443/admin](https://localhost:8443/admin) with Users/Workspaces, Audit Logs, Moderation Queue & DLQ Replay), **Plans, Quotas & Monetization (`BillingMonetizationPanel`)**, **Workspace Hub (`WorkspaceHubPanel`)**, **Notification Center**, **Compliance & Support Panel**, **Equal-Weight Cookie Consent Banner**, **Identity & Account Panel (`AuthAccountPanel`)**, and `/account-deletion`.
+- **Native Desktop, Mobile & Cloud Ready:** Hardened Electron 35 desktop client (`-desktop` with Stage 5 billing/quota panel), Expo SDK 52 React Native mobile client (`-mobile` with unified entitlement store, test AdMob policy check & Restore Purchases), break-glass JWKS rotation ([break-glass-key-rotation.md](../operations/break-glass-key-rotation.md)) & email deliverability docs ([email-deliverability.md](../operations/email-deliverability.md)), and Helm 3 umbrella chart + ArgoCD/Flux GitOps manifests (`-deploy`).
+- **Roadmap Note:** Observability (`v1.0.0`), AI RAG, and WebRTC rooms roll out across **Stage 6 (`v1.0.0`) – Stage 8 (`v1.2.0`)** per [the Staged Roadmap](../plans/roadmap.md).
 
 ---
 
@@ -278,7 +278,7 @@ When complete, check Prometheus at [http://127.0.0.1:9090](http://127.0.0.1:9090
 
 All configurable runtime variables live in [`.env.example`](../../.env.example). Create `.env` in the repository root if you need non-default values:
 
-- **App Runtime:** `NODE_ENV` (`development`), `APP_VERSION` (`0.4.0`), `LOG_LEVEL` (`info`), `MIN_AGE_COPPA` (`13`), `MIN_AGE_GDPR_K` (`16`).
+- **App Runtime:** `NODE_ENV` (`development`), `APP_VERSION` (`0.5.0`), `LOG_LEVEL` (`info`), `MIN_AGE_COPPA` (`13`), `MIN_AGE_GDPR_K` (`16`).
 - **Host Port Overrides (bound to `127.0.0.1`):** `HTTPS_PORT` (`8443`), `WEB_PORT` (`3000`), `GATEWAY_PORT` (`4000`), `POSTGRES_PORT` (`5432`), `PGBOUNCER_PORT` (`6432`), `REDIS_PORT` (`6379`), `MINIO_API_PORT` (`9000`), `MINIO_CONSOLE_PORT` (`9001`), `MAILPIT_UI_PORT` (`8025`), `MAILPIT_SMTP_PORT` (`1025`), `GRAFANA_PORT` (`3001`), `PROMETHEUS_PORT` (`9090`), `OLLAMA_PORT` (`11434`), `LIVEKIT_PORT` (`7880`), `TURN_PORT` (`3478`).
 - **PostgreSQL & PgBouncer:**
   - `POSTGRES_DB` (`ffapp`), `POSTGRES_USER` (`ffapp`), `POSTGRES_PASSWORD` (`ffapp_dev_secret`) — superuser credentials used for migrations (`DATABASE_ADMIN_URL`).
@@ -288,6 +288,7 @@ All configurable runtime variables live in [`.env.example`](../../.env.example).
   - `INTERNAL_SERVICE_TOKEN` — shared service-to-service header secret (min 16 characters; replace outside local dev).
   - `AUDIT_HMAC_SECRET` — HMAC-SHA256 key used to sign chained `audit_logs` rows (`linzer-ffapp-audit-hmac-dev-only` in dev; replace in production).
   - `INBOUND_WEBHOOK_SECRET` — HMAC-SHA256 key used to verify signed inbound webhooks (`linzer-ffapp-inbound-webhook-dev-only` in dev; replace in production).
+  - `BILLING_WEBHOOK_SECRET` & `AD_SSV_SECRET` — HMAC-SHA256 secrets for billing webhooks (`Stripe`/`Apple`/`Play`) and rewarded-ad SSV callbacks; `AD_UNIT_ID_WEB` / `AD_UNIT_ID_MOBILE` enforce test ad units in non-production builds.
   - See [Break-Glass Key Rotation](../operations/break-glass-key-rotation.md) and [Email Deliverability](../operations/email-deliverability.md) for operational runbooks.
   - `CORS_ALLOWED_ORIGINS` — comma-separated origins allowed by `-gw` (`https://localhost:8443,http://127.0.0.1:3000,http://127.0.0.1:5173` by default).
 

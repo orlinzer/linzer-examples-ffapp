@@ -1,39 +1,39 @@
-# Requirements Implementation Status (`v0.4.0`) — Linzer Examples Full Featured Application
+# Requirements Implementation Status (`v0.5.0`) — Linzer Examples Full Featured Application
 
-This document tracks per-requirement implementation status across all **177 implementation requirements** (`97 FR`, `37 NFR`, `18 ARC`, `25 TEC`) mapped to **18 stakeholder needs** (`STK-001`–`STK-018`) at **Stage 4 (`v0.4.0` — Security Hardening, Notifications, Compliance, Support, SEO & PWA)**.
+This document tracks per-requirement implementation status across all **177 implementation requirements** (`97 FR`, `37 NFR`, `18 ARC`, `25 TEC`) mapped to **18 stakeholder needs** (`STK-001`–`STK-018`) at **Stage 5 (`v0.5.0` — Monetization, Quotas & Optional Ad-Policy Reference Flows)**.
 
-It mirrors the `Status` column inside [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md), backed by verified code artifacts, tests, and live Docker Compose checks recorded in [stage-1-verification.md](../design/stage-1-verification.md), [stage-2-verification.md](../design/stage-2-verification.md), [stage-3-verification.md](../design/stage-3-verification.md), and [stage-4-verification.md](../design/stage-4-verification.md).
+It mirrors the `Status` column inside [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md), backed by verified code artifacts, tests, and live Docker Compose checks recorded in [stage-1-verification.md](../design/stage-1-verification.md), [stage-2-verification.md](../design/stage-2-verification.md), [stage-3-verification.md](../design/stage-3-verification.md), [stage-4-verification.md](../design/stage-4-verification.md), and [stage-5-verification.md](../design/stage-5-verification.md).
 
 ---
 
-## Executive Scorecard (`v0.4.0`)
+## Executive Scorecard (`v0.5.0`)
 
-| Requirement Category         |   Total | `Implemented (v0.1.0–v0.4.0)` | `Partial (v0.1.0–v0.4.0 -> SX)` | `Planned (S5–S8)` | Spec Source                                                                                                                                 |
+| Requirement Category         |   Total | `Implemented (v0.1.0–v0.5.0)` | `Partial (v0.1.0–v0.5.0 -> SX)` | `Planned (S6–S8)` | Spec Source                                                                                                                                 |
 | ---------------------------- | ------: | ----------------------------: | ------------------------------: | ----------------: | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Functional (`FR-*`)**      |      97 |                            55 |                               1 |                41 | [functional-requirements.md](./functional-requirements.md)                                                                                  |
+| **Functional (`FR-*`)**      |      97 |                            67 |                               1 |                29 | [functional-requirements.md](./functional-requirements.md)                                                                                  |
 | **Non-Functional (`NFR-*`)** |      37 |                            19 |                               7 |                11 | [non-functional-requirements.md](./non-functional-requirements.md)                                                                          |
-| **Architectural (`ARC-*`)**  |      18 |                            12 |                               3 |                 3 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#2-architectural-requirements-arc-001--arc-018)          |
-| **Technical (`TEC-*`)**      |      25 |                            11 |                              10 |                 4 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#3-technical--operational-requirements-tec-001--tec-025) |
-| **Total**                    | **177** |                        **97** |                          **21** |            **59** | **All 3 Requirement Suites (100% Tracked)**                                                                                                 |
+| **Architectural (`ARC-*`)**  |      18 |                            14 |                               2 |                 2 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#2-architectural-requirements-arc-001--arc-018)          |
+| **Technical (`TEC-*`)**      |      25 |                            12 |                              10 |                 3 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#3-technical--operational-requirements-tec-001--tec-025) |
+| **Total**                    | **177** |                       **112** |                          **20** |            **45** | **All 3 Requirement Suites (100% Tracked)**                                                                                                 |
 
 ### Delivery Stages Breakdown ([roadmap.md](../plans/roadmap.md))
 
-| Stage        | Target Tag | Status at `v0.4.0`    | Requirements Completed at Exit / Scheduled                                           |
-| ------------ | ---------- | --------------------- | ------------------------------------------------------------------------------------ |
-| **Stage 0**  | `v0.0.1`   | `Verified Complete`   | ADRs (`ADR-001`–`008`), 7 submodules initialized                                     |
-| **Stage 1**  | `v0.1.0`   | `Verified Complete`   | `14` `Implemented (v0.1.0)` + `42` active `Partial` foundations                      |
-| **Stage 2**  | `v0.2.0`   | `Verified Complete`   | `24` newly `Implemented (v0.2.0)` (`38` cumulative Implemented); `0` open `S2` items |
-| **Stage 3**  | `v0.3.0`   | `Verified Complete`   | `29` newly `Implemented (v0.3.0)` (`67` cumulative Implemented); `0` open `S3` items |
-| **Stage 4**  | `v0.4.0`   | `Verified Complete`   | `30` newly `Implemented (v0.4.0)` (`97` cumulative Implemented); `0` open `S4` items |
-| **Stage 5**  | `v0.5.0`   | `Scheduled Next`      | Monetization, Quotas & Ad-Policy Simulators (`13` Planned + S5 Partial closures)     |
-| **Stage 6**  | `v1.0.0`   | `Scheduled`           | Observability, Resilience, WAF, Backups & Ops (`10` Planned + S6 Partial closures)   |
-| **Stage 7A** | `v1.1.0`   | `Scheduled (Phase 2)` | AI Assistant & Tenant RAG (`10` Planned + S7A Partial closure)                       |
-| **Stage 7B** | `v1.1.0`   | `Scheduled (Phase 2)` | WebRTC Real-Time Rooms (`6` Planned)                                                 |
-| **Stage 8**  | `v1.2.0`   | `Scheduled (Phase 2)` | Native OS Polish & Store Readiness (`20` Planned + S8 Partial closures)              |
+| Stage        | Target Tag | Status at `v0.5.0`    | Requirements Completed at Exit / Scheduled                                            |
+| ------------ | ---------- | --------------------- | ------------------------------------------------------------------------------------- |
+| **Stage 0**  | `v0.0.1`   | `Verified Complete`   | ADRs (`ADR-001`–`008`), 7 submodules initialized                                      |
+| **Stage 1**  | `v0.1.0`   | `Verified Complete`   | `14` `Implemented (v0.1.0)` + `42` active `Partial` foundations                       |
+| **Stage 2**  | `v0.2.0`   | `Verified Complete`   | `24` newly `Implemented (v0.2.0)` (`38` cumulative Implemented); `0` open `S2` items  |
+| **Stage 3**  | `v0.3.0`   | `Verified Complete`   | `29` newly `Implemented (v0.3.0)` (`67` cumulative Implemented); `0` open `S3` items  |
+| **Stage 4**  | `v0.4.0`   | `Verified Complete`   | `30` newly `Implemented (v0.4.0)` (`97` cumulative Implemented); `0` open `S4` items  |
+| **Stage 5**  | `v0.5.0`   | `Verified Complete`   | `15` newly `Implemented (v0.5.0)` (`112` cumulative Implemented); `0` open `S5` items |
+| **Stage 6**  | `v1.0.0`   | `Scheduled Next`      | Observability, Resilience, WAF, Backups & Ops (`10` Planned + S6 Partial closures)    |
+| **Stage 7A** | `v1.1.0`   | `Scheduled (Phase 2)` | AI Assistant & Tenant RAG (`10` Planned + S7A Partial closures)                       |
+| **Stage 7B** | `v1.1.0`   | `Scheduled (Phase 2)` | WebRTC Real-Time Rooms (`6` Planned)                                                  |
+| **Stage 8**  | `v1.2.0`   | `Scheduled (Phase 2)` | Native OS Polish & Store Readiness (`19` Planned + S8 Partial closures)               |
 
 ---
 
-## 1. Fully Implemented Requirements (`97` IDs — `v0.1.0`, `v0.2.0`, `v0.3.0` & `v0.4.0`)
+## 1. Fully Implemented Requirements (`112` IDs — `v0.1.0` through `v0.5.0`)
 
 Every requirement below meets its acceptance criteria cleanly and is verified by automated tests or live container checks.
 
@@ -87,10 +87,10 @@ Every requirement below meets its acceptance criteria cleanly and is verified by
 | **NFR-SEC-010**  | `NFR`    | `Implemented (v0.2.0)` | `.github/workflows/ci.yml` (`aquasecurity/trivy-action@v0.36.0`), `.github/dependabot.yml`, lockfiles across all TS repos                       | Automated Trivy FS/image CVE scan & weekly Dependabot SCA/GitHub Actions monitoring configured                                  |
 | **NFR-SEC-017**  | `NFR`    | `Implemented (v0.1.0)` | `-desktop/src/main/security.ts`, `-desktop/src/main/window.ts`, `-desktop/src/preload/channels.ts`, `index.ts`                                  | `3/3` security tests in `-desktop/test/security.test.ts` + `electron-vite build`                                                |
 | **NFR-PRV-005**  | `NFR`    | `Implemented (v0.3.0)` | `-bl/src/domain/items/media.policy.ts` (`stripJpegMetadata`, BlurHash helper), `-bl/src/adapters/workspace/workspace.service.ts`                | Automated JPEG APP1 `Exif` stripping (`exif_stripped: true`) verified via unit test & live presigned media upload E2E           |
-| **NFR-I18N-001** | `NFR`    | `Implemented (v0.3.0)` | `-shared/packages/core/src/i18n/index.ts` (`en` LTR & `he` RTL catalogs, `stageBadge`), `-web`, `-desktop`, `-mobile`                           | Full `en`/`he` catalog coverage across Auth, Stage 3 Hub & Stage 4 Compliance/Notifications UI (`core.test.ts` + E2E)           |
-| **NFR-PERF-002** | `NFR`    | `Implemented (v0.1.0)` | `docker-compose.yml` (`9` base services with `mem_limit` sum `1,952 MiB`), `scripts/verify-ram.sh`                                              | `./run.sh verify-ram` measured **`425.23 MiB`** live Stage 4 base RSS (`<= 2,048 MiB`)                                          |
+| **NFR-I18N-001** | `NFR`    | `Implemented (v0.3.0)` | `-shared/packages/core/src/i18n/index.ts` (`en` LTR & `he` RTL catalogs, `stageBadge`), `-web`, `-desktop`, `-mobile`                           | Full `en`/`he` catalog coverage across Auth, Stage 3 Hub, Stage 4 Compliance & Stage 5 Billing UI (`core.test.ts` + E2E)        |
+| **NFR-PERF-002** | `NFR`    | `Implemented (v0.1.0)` | `docker-compose.yml` (`9` base services with `mem_limit` sum `1,952 MiB`), `scripts/verify-ram.sh`                                              | `./run.sh verify-ram` measured **`326.39 MiB`** live Stage 5 base RSS (`<= 2,048 MiB`)                                          |
 | **ARC-001**      | `ARC`    | `Implemented (v0.1.0)` | Root `.gitmodules` + 7 independent public submodules (`-shared`, `-bl`, `-gw`, `-web`, `-desktop`, `-mobile`, `-deploy`)                        | Recursive clone & `.github/workflows/ci.yml` live across root + all 7 repos on `main`/`dev`                                     |
-| **ARC-003**      | `ARC`    | `Implemented (v0.1.0)` | `-gw/src/openapi.ts`, `scripts/export-openapi.ts`, `openapi.json` (`97` paths), `common/problem-details.filter.ts`, `@ffapp/api-client`         | `openapi.json` (`3.1.0`, `97` paths) exported; `@ffapp/api-client` generated; `application/problem+json` live                   |
+| **ARC-003**      | `ARC`    | `Implemented (v0.1.0)` | `-gw/src/openapi.ts`, `scripts/export-openapi.ts`, `openapi.json` (`116` paths), `common/problem-details.filter.ts`, `@ffapp/api-client`        | `openapi.json` (`3.1.0`, `116` paths) exported; `@ffapp/api-client` generated; `application/problem+json` live                  |
 | **ARC-004**      | `ARC`    | `Implemented (v0.1.0)` | `-shared/packages/tokens/` (`tokens/primitives.json`, `semantic.json`, `scripts/build-tokens.mjs`, `rn-theme.ts`)                               | `@ffapp/tokens` build + WCAG AA contrast unit tests pass in `-shared`                                                           |
 | **ARC-005**      | `ARC`    | `Implemented (v0.2.0)` | `-gw` `AuthGuard` + `CsrfGuard` + `RateLimitGuard` + `JwksVerifierService`, `-bl` `InternalTokenGuard` + Argon2id + Ed25519 + RBAC              | End-to-end zero-trust gateway/BL enforcement verified (`auth-edge` + `auth-domain` + live E2E checks)                           |
 | **ARC-006**      | `ARC`    | `Implemented (v0.3.0)` | `0003_stage3_workspace_core.sql` (`items` RLS `tenant_isolation`, partitioned `audit_logs`), `-bl` `set_config('app.current_tenant_id')`        | Tenant RLS isolation + HMAC-SHA256 hash-chained `audit_logs` + DB `DELETE` denial verified (`stage3-domain` + live E2E)         |
@@ -136,14 +136,29 @@ Every requirement below meets its acceptance criteria cleanly and is verified by
 | **TEC-007**      | `TEC`    | `Implemented (v0.4.0)` | `-web/src/app/{robots.ts,sitemap.ts,manifest.ts}`, `-gw/.well-known/{jwks.json,security.txt}`                                                   | Live `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`, `/.well-known/jwks.json` & `security.txt` verified `200` E2E       |
 | **TEC-008**      | `TEC`    | `Implemented (v0.4.0)` | `-web/src/app/{layout.tsx,hub/[slug]/page.tsx,help/page.tsx}`, `-web/public/{sw.js,icon.svg}`, `ServiceWorkerRegister.tsx`                      | Canonical SSR metadata, OpenGraph, `CollectionPage`/`FAQPage` JSON-LD, PWA manifest/icons & SW lifecycle verified live          |
 | **TEC-009**      | `TEC`    | `Implemented (v0.4.0)` | `MailpitSmtpAdapter` (`List-Unsubscribe`, `List-Unsubscribe-Post`), `email_bounces`, `docs/operations/email-deliverability.md`                  | SPF/DKIM/DMARC/TLS runbook, bounce suppression hook & RFC 8058 one-click unsubscribe verified via Mailpit live E2E              |
+| **FR-BILL-001**  | `FR`     | `Implemented (v0.5.0)` | `-bl` `BillingService.checkout` + `StripeOrLocalBillingAdapter`, `-gw` `BillingController`, `BillingMonetizationPanel.tsx`                      | Subscription checkout verified end-to-end across Web, Desktop & Mobile via Gateway/BL + unit tests                              |
+| **FR-BILL-002**  | `FR`     | `Implemented (v0.5.0)` | `workspace_subscriptions`, `processed_webhook_events`, `POST /api/v1/webhooks/{stripe,apple,google-play}`, `BillingService`                     | Authoritative backend receipt/webhook validation updates `workspace_subscriptions` & broadcasts `entitlement.updated`           |
+| **FR-BILL-003**  | `FR`     | `Implemented (v0.5.0)` | `POST /api/v1/workspaces/:wid/billing/{portal,restore}`, `BillingMonetizationPanel.tsx`, `-mobile/app/index.tsx`                                | Restore Purchases reconciles against backend entitlement API; Portal returns Web/iOS/Android manage URLs live E2E               |
+| **FR-BILL-004**  | `FR`     | `Implemented (v0.5.0)` | `-bl/src/domain/billing/pricing.policy.ts`, `POST .../billing/preview`, `-web/src/app/billing/page.tsx`, `BillingMonetizationPanel`             | Itemized subtotal, VAT rate, auto-renewal notice, cancellation terms & `/terms#refunds` verified pre-checkout                   |
+| **FR-BILL-005**  | `FR`     | `Implemented (v0.5.0)` | `promo_codes`, `referral_attributions` (`0005`), `POST /billing/promo/validate`, `POST /referrals/attribute`                                    | `LAUNCH20` discount calculation (`1314` EUR cents w/ 19% VAT) & idempotent single-referee referral verified E2E                 |
+| **FR-BILL-006**  | `FR`     | `Implemented (v0.5.0)` | `-bl/src/domain/billing/entitlement-state.policy.ts` (`applyBillingTransition`), `BillingMonetizationPanel` recovery banners                    | `renewal_failed` -> `grace_period` -> `on_hold` -> `active` recovery transitions + in-app notices verified live E2E             |
+| **FR-BILL-007**  | `FR`     | `Implemented (v0.5.0)` | `usage_meters` (`0005`), `-bl/src/domain/billing/quota.policy.ts`, `BillingService.enforceQuota`, `WorkspaceService` write hooks                | `80%` warning flag & notification + `100%` write block returning RFC 9457 `402 QUOTA_EXCEEDED` verified live E2E                |
+| **FR-BILL-008**  | `FR`     | `Implemented (v0.5.0)` | `workspace_subscriptions.trial_reminder_sent_at`, `BillingService.runTrialExpirationReminders`, Mailpit SMTP + inbox                            | 48h trial reminder dispatches email to Mailpit + inbox once and skips duplicate runs (`notified_count: 0`) E2E                  |
+| **FR-BILL-009**  | `FR`     | `Implemented (v0.5.0)` | `-bl` `applyBillingTransition` (`refund`, `chargeback`, `family_sharing_revoked`), `POST /api/v1/webhooks/{stripe,apple,google-play}`           | Refund/chargeback/Family Sharing revocation immediately sets `revoked` + `ad_free: false` and logs audit entry                  |
+| **FR-BILL-010**  | `FR`     | `Implemented (v0.5.0)` | `GET /api/v1/billing/catalog`, `StripeOrLocalBillingAdapter`, `pricing.policy.ts` (`USD`/`EUR`/`GBP`/`ILS`), `BillingMonetizationPanel`         | Dynamic `/billing/catalog` localized currency conversion & quota rendering verified live E2E (`EUR`, `DE` 19% VAT)              |
+| **FR-BILL-011**  | `FR`     | `Implemented (v0.5.0)` | `-bl/src/config/env.schema.ts` non-prod `superRefine`, `ad-policy.ts`, `GET /api/v1/ads/config`, `-mobile/test/mobile.test.ts`                  | Non-test ad ID fails env validation in non-prod; underage & non-consented sessions enforce `personalized: false`                |
+| **FR-BILL-012**  | `FR`     | `Implemented (v0.5.0)` | `ad_ssv_rewards` (`0005`), `VerifiedAdPolicyAdapter`, `POST /api/v1/ads/ssv`, `BillingMonetizationPanel` `320x100` slot, `shouldRenderAds`      | Invalid SSV rejected `401`, valid HMAC credits once then deduplicates, Pro checkout hides ads (`ads_enabled: false`) E2E        |
+| **ARC-007**      | `ARC`    | `Implemented (v0.5.0)` | `-shared` `createEntitlementStore`, `-bl` `entitlement-state.policy.ts` + `BillingService`, `-gw` `BillingController`, WS `entitlement.updated` | Unified 9-state billing machine synchronized across Web, Desktop & Mobile via authoritative `-bl` state                         |
+| **ARC-008**      | `ARC`    | `Implemented (v0.5.0)` | `-shared` `createConsentStore` + `shouldRenderAds`, `-bl` `consent_logs` + `VerifiedAdPolicyAdapter`, `GET /api/v1/ads/config`                  | Default-off CMP consent & COPPA/GDPR-K gating shared across telemetry and ad slots with verified SSV callbacks                  |
+| **TEC-003**      | `TEC`    | `Implemented (v0.5.0)` | `-bl/scripts/seed.ts` (6 personas, 2 workspaces, promos), `/api/v1/dev/simulators/{push,email-bounce,billing-event}` (404 in prod)              | All Stage 2–5 auth, notification & billing edge cases reproducible locally in seconds at `$0` (verified live E2E)               |
 
 ---
 
-## 2. Partially Implemented Foundations (`21` IDs — `v0.1.0–v0.4.0 -> S5–S8`)
+## 2. Partially Implemented Foundations (`20` IDs — `v0.1.0–v0.5.0 -> S6–S8`)
 
-These requirements have live working foundations (code, schema, configuration, or tests) already present at `v0.4.0`, while remaining acceptance criteria are scheduled in the indicated stage:
+These requirements have live working foundations (code, schema, configuration, or tests) already present at `v0.5.0`, while remaining acceptance criteria are scheduled in the indicated stage:
 
-| ID               | Status                    | Live at `v0.4.0` (Code & Tests)                                                                                                  | Remaining Work & Target Stage                                                  |
+| ID               | Status                    | Live at `v0.5.0` (Code & Tests)                                                                                                  | Remaining Work & Target Stage                                                  |
 | ---------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | **FR-TEN-003**   | `Partial (v0.4.0 -> S6)`  | Live `/admin` console, `/api/v1/admin/{users,workspaces,audit-logs,reports,status/incidents,dlq}` & moderation/DLQ replay panels | Live feature-flag toggles & Stage 6 ops console polish (`Stage 6`)             |
 | **NFR-SEC-011**  | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"` (`mobile.test.ts`)                                  | R8/ProGuard shrinking rules & WebView allowlist tests (`Stage 8`)              |
@@ -153,12 +168,11 @@ These requirements have live working foundations (code, schema, configuration, o
 | **NFR-PERF-003** | `Partial (v0.1.0 -> S6)`  | `PgBouncer` transaction pooling (`:6432`) & `statement_timeout = '10s'` on `ffapp_app` (`01-init.sql`)                           | Nginx Brotli/Gzip, immutable `Cache-Control` & Redis cache busting (`Stage 6`) |
 | **NFR-OBS-001**  | `Partial (v0.1.0 -> S6)`  | `RequestIdInterceptor` propagates `x-request-id` & `traceparent` (`-gw` -> `-bl`) + `--profile observability` stack              | OTel trace exporter SDK & Prometheus SLO dashboards/alerts (`Stage 6`)         |
 | **NFR-OBS-002**  | `Partial (v0.1.0 -> S6)`  | `nestjs-pino` structured JSON logs in `-gw` & `-bl` with request context                                                         | Crash symbolication source-map/dSYM/R8 archive pipeline (`Stage 6`)            |
-| **ARC-002**      | `Partial (v0.2.0 -> S5)`  | Stage 2–4 Auth/Email/SMS/OIDC/Queue/Crypto/Storage/Malware/Attestation adapters wired behind port interfaces (`depcruise` `0`)   | Remaining Stripe/StoreKit/Play billing & AI providers (`Stage 5–7`)            |
-| **ARC-008**      | `Partial (v0.4.0 -> S5)`  | Unified `@ffapp/core` default-off consent store, `CookieConsentBanner` & Postgres `consent_logs` audit sync live (`v0.4.0`)      | Ad-network UMP/SSV gating (`Stage 5`)                                          |
+| **ARC-002**      | `Partial (v0.5.0 -> S7A)` | Auth, Email, SMS, OIDC, Queue, Crypto, Storage, Malware, Attestation, Billing & Ad adapters wired behind ports (`depcruise` `0`) | Live Ollama AI/RAG adapters (`Stage 7A`)                                       |
 | **ARC-016**      | `Partial (v0.1.0 -> S6)`  | Live `GET /api/v1/config` served from `feature_flags` & `legal_documents` tables (`-bl` -> `-gw`)                                | Redis cache layer, percentage rollouts & force-update gate (`Stage 6`)         |
-| **TEC-003**      | `Partial (v0.2.0 -> S5)`  | Idempotent 6-persona seed + Mock OIDC PKCE, Mailpit SMTP, dev SMS, MalwareScanner, Turnstile & ephemeral VAPID adapters live     | Stripe/store billing webhook simulator (`Stage 5`)                             |
 | **TEC-006**      | `Partial (v0.2.0 -> S6)`  | `.github/workflows/ci.yml` across all 8 repos + Stage 2 `security` job (Gitleaks + Trivy + Dependabot)                           | Playwright browser E2E, Lighthouse CWV & `axe-core` gates (`Stage 6`)          |
 | **TEC-015**      | `Partial (v0.4.0 -> S6)`  | `scripts/rotate-jwks.sh`, `/internal/v1/admin/jwks/rotate` & `docs/operations/break-glass-key-rotation.md` verified (`v0.4.0`)   | Encrypted `age` database backup & restore drill (`Stage 6`)                    |
+| **TEC-019**      | `Partial (v0.5.0 -> S8)`  | Live `/ads.txt` & `/app-ads.txt` served (`200 text/plain`) via `-gw` `AdsPolicyController` & Nginx                               | Apple `apple-app-site-association` & Android `assetlinks.json` (`Stage 8`)     |
 | **TEC-010**      | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` injects `PrivacyInfo.xcprivacy` & iOS encryption/tracking plist keys                   | App Privacy / Data Safety inventory tables & review notes (`Stage 8`)          |
 | **TEC-011**      | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"`                                                     | R8 rules, foreground services & CallKit/WidgetKit targets (`Stage 8`)          |
 | **TEC-014**      | `Partial (v0.1.0 -> S6)`  | `nginx:1.27-alpine` HTTPS `:8443`, security headers, unbuffered `/api/` & `/ws` + `crs-setup.conf` scaffold                      | `owasp/modsecurity-crs:4-nginx-alpine` WAF blocking & Brotli/Gzip (`Stage 6`)  |
@@ -169,9 +183,9 @@ These requirements have live working foundations (code, schema, configuration, o
 
 ---
 
-## 3. Planned Requirements by Stage (`59` IDs — `S5` through `S8`)
+## 3. Planned Requirements by Stage (`45` IDs — `S6` through `S8`)
 
-All remaining requirements below are `100%` specified in `docs/requirements/` and designed in [`docs/design/`](../design/README.md), scheduled across Stages 5–8 in [roadmap.md](../plans/roadmap.md) (`0` Stage 4 items remain):
+All remaining requirements below are `100%` specified in `docs/requirements/` and designed in [`docs/design/`](../design/README.md), scheduled across Stages 6–8 in [roadmap.md](../plans/roadmap.md) (`0` Stage 5 items remain):
 
 | ID               | Category | Priority | Status          | Target Stage & Multi-Stage Notes                                    |
 | ---------------- | -------- | -------- | --------------- | ------------------------------------------------------------------- |
@@ -180,18 +194,6 @@ All remaining requirements below are `100%` specified in `docs/requirements/` an
 | **FR-AUTH-010**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Sign in with Apple iOS parity                  |
 | **FR-COMP-002**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile iOS ATT prompt & Android `AD_ID`        |
 | **FR-COMP-008**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Universal/App Links & deferred attribution     |
-| **FR-BILL-001**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Stripe Test / StoreKit / Play adapters         |
-| **FR-BILL-002**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Authoritative receipts & cross-app sync        |
-| **FR-BILL-003**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`); native mobile manage sheet polished in S8       |
-| **FR-BILL-004**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Transparent pricing, VAT/tax & refund copy     |
-| **FR-BILL-005**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Promo coupons, offer codes & referrals         |
-| **FR-BILL-006**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Grace periods, dunning & account hold UX       |
-| **FR-BILL-007**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Extensible tier quota engine (`80%`/`100%`)    |
-| **FR-BILL-008**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — 48h trial expiry reminders & lifecycle drip    |
-| **FR-BILL-009**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Refund, dispute & Family Sharing revocation    |
-| **FR-BILL-010**  | `FR`     | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Dynamic catalog SKUs & localized pricing       |
-| **FR-BILL-011**  | `FR`     | `Could`  | `Planned (S5)`  | Stage 5 (`v0.5.0`) test ad units; mobile CMP binding in S8          |
-| **FR-BILL-012**  | `FR`     | `Could`  | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Rewarded SSV, fixed bounds & ad-free Pro       |
 | **FR-NOTF-004**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Live APNs & FCM mobile provider bindings       |
 | **FR-UX-009**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Native Share Sheets, Targets & Shortcuts       |
 | **FR-UX-013**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Geolocation, PostGIS radius search & maps      |
@@ -227,19 +229,17 @@ All remaining requirements below are `100%` specified in `docs/requirements/` an
 | **NFR-REL-005**  | `NFR`    | `Should` | `Planned (S6)`  | Stage 6 (`v1.0.0`) — ModSecurity OWASP CRS WAF & DDoS flood tests   |
 | **NFR-OBS-003**  | `NFR`    | `Should` | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Product analytics taxonomy, masked replay      |
 | **NFR-OBS-004**  | `NFR`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — AI retrieval `Recall@k`/MRR & safety CI evals |
-| **ARC-007**      | `ARC`    | `Should` | `Planned (S5)`  | Stage 5 (`v0.5.0`) — Unified cross-platform entitlement state       |
 | **ARC-012**      | `ARC`    | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — WebRTC signaling, `coturn` & LiveKit SFU      |
 | **ARC-013**      | `ARC`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — Tenant-isolated AI/RAG & tool-call firewall   |
 | **TEC-017**      | `TEC`    | `Must`   | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Crash symbolication maps/dSYM/R8 pipeline      |
 | **TEC-018**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — TestFlight & Google Play CI release templates  |
-| **TEC-019**      | `TEC`    | `Could`  | `Planned (S8)`  | Incremental: `/ads.txt` S5 -> Apple AASA & `assetlinks.json` S8     |
 | **TEC-020**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — ASO metadata & dev cert renewal checklist      |
 
 ---
 
 ## 4. Maintenance Rule (Per-Stage Exit Gate)
 
-At the close of every roadmap stage (`S5`–`S8`), update **both**:
+At the close of every roadmap stage (`S6`–`S8`), update **both**:
 
 1. The `Status` column in [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md).
 2. This tracker (`docs/requirements/implementation-status.md`) alongside the stage verification report in [`docs/design/`](../design/README.md).
