@@ -6,14 +6,14 @@ This directory contains the **Requirements** for **Linzer Examples Full Featured
 
 ## Document Suite
 
-| Document                                                                             | Scope                                                                                                                                                | ID Prefix(es)    |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| [stakeholder-requirements.md](./stakeholder-requirements.md)                         | User personas, stakeholder catalog, business/user needs, and core cross-platform user journeys.                                                      | `STK-*`          |
-| [functional-requirements.md](./functional-requirements.md)                           | What the software must do — testable, technology-agnostic functional behaviors across all domains and client platforms.                              | `FR-*`           |
-| [non-functional-requirements.md](./non-functional-requirements.md)                   | Quantifiable quality attributes — security, privacy, compliance, performance, reliability, observability, accessibility, and i18n.                   | `NFR-*`          |
-| [architectural-technical-requirements.md](./architectural-technical-requirements.md) | Structural architecture boundaries, hexagonal ports, multi-repo contracts, local $0 infrastructure, CI/CD, and OS/store technical specifications.    | `ARC-*`, `TEC-*` |
-| [requirements-verification.md](./requirements-verification.md)                       | Verification results covering conflicts, duplications, taxonomy, ISO/IEC/IEEE 29148 quality criteria, and end-to-end traceability.                   | Audit Report     |
-| [implementation-status.md](./implementation-status.md)                               | Live per-requirement implementation tracker (`149` Implemented, `7` Partial, `21` Planned at Stage 7B `v1.1.0`) linked to code and Stage 1–7B tests. | Status Tracker   |
+| Document                                                                             | Scope                                                                                                                                             | ID Prefix(es)    |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| [stakeholder-requirements.md](./stakeholder-requirements.md)                         | User personas, stakeholder catalog, business/user needs, and core cross-platform user journeys.                                                   | `STK-*`          |
+| [functional-requirements.md](./functional-requirements.md)                           | What the software must do — testable, technology-agnostic functional behaviors across all domains and client platforms.                           | `FR-*`           |
+| [non-functional-requirements.md](./non-functional-requirements.md)                   | Quantifiable quality attributes — security, privacy, compliance, performance, reliability, observability, accessibility, and i18n.                | `NFR-*`          |
+| [architectural-technical-requirements.md](./architectural-technical-requirements.md) | Structural architecture boundaries, hexagonal ports, multi-repo contracts, local $0 infrastructure, CI/CD, and OS/store technical specifications. | `ARC-*`, `TEC-*` |
+| [requirements-verification.md](./requirements-verification.md)                       | Verification results covering conflicts, duplications, taxonomy, ISO/IEC/IEEE 29148 quality criteria, and end-to-end traceability.                | Audit Report     |
+| [implementation-status.md](./implementation-status.md)                               | Live per-requirement implementation tracker (`177` Implemented, `0` Partial, `0` Planned at Stage 8 `v1.2.0`) linked to code and Stage 1–8 tests. | Status Tracker   |
 
 ---
 
@@ -31,7 +31,7 @@ This directory contains the **Requirements** for **Linzer Examples Full Featured
 
 Every requirement row in the tables across this directory carries a live `Status` column synchronized with [implementation-status.md](./implementation-status.md):
 
-- **`Implemented (v1.1.0)`** (and `v0.1.0`–`v1.0.0`) — Complete requirement verified in Stages 0–7B.
+- **`Implemented (v1.2.0)`** (and `v0.1.0`–`v1.1.0`) — Complete requirement verified across Stages 0–8 (`177 / 177`).
 - **`Partial (v0.1.0–v0.5.0 -> SX)`** — Working foundation live and verified; remaining Phase 2 criteria ship in Stage `X` (`S7A`–`S8`).
 - **`Planned (SX)`** — Designed in [`docs/design/`](../design/README.md) (`100%` coverage); scheduled for Phase 2 implementation in Stage `X` (`S7A`–`S8`) per [roadmap.md](../plans/roadmap.md).
 
