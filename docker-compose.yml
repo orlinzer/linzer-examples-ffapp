@@ -153,9 +153,11 @@ services:
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 4100
-      APP_VERSION: ${APP_VERSION:-0.5.0}
+      APP_VERSION: ${APP_VERSION:-1.0.0}
       DATABASE_URL: postgres://${APP_DB_USER:-ffapp_app}:${APP_DB_PASSWORD:-ffapp_app_dev_secret}@pgbouncer:6432/${POSTGRES_DB:-ffapp}
       DATABASE_ADMIN_URL: postgres://${POSTGRES_USER:-ffapp}:${POSTGRES_PASSWORD:-ffapp_dev_secret}@postgres:5432/${POSTGRES_DB:-ffapp}
+      DATABASE_RETENTION_URL: postgres://ffapp_retention:ffapp_retention_dev_secret@postgres:5432/${POSTGRES_DB:-ffapp}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       REDIS_URL: redis://redis:6379
       MINIO_ENDPOINT: http://minio:9000
       MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
@@ -207,11 +209,12 @@ services:
     environment:
       NODE_ENV: ${NODE_ENV:-development}
       PORT: 4000
-      APP_VERSION: ${APP_VERSION:-0.5.0}
+      APP_VERSION: ${APP_VERSION:-1.0.0}
       BL_BASE_URL: http://bl:4100
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-linzer-ffapp-internal-dev-token-change-me}
       REDIS_URL: redis://redis:6379
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://localhost:8443,http://127.0.0.1:3000,http://127.0.0.1:5173}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     ports:
       - "127.0.0.1:${GATEWAY_PORT:-4000}:4000"
@@ -243,7 +246,7 @@ services:
     mem_limit: 320m
     environment:
       NODE_ENV: production
-      APP_VERSION: ${APP_VERSION:-0.5.0}
+      APP_VERSION: ${APP_VERSION:-1.0.0}
       GATEWAY_INTERNAL_URL: http://gw:4000
       NEXT_PUBLIC_API_BASE_URL: ""
     ports:
@@ -283,6 +286,7 @@ services:
       - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
     volumes:
       - ./infra/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/observability/alerts.yml:/etc/prometheus/alerts.yml:ro
     networks:
       - ffapp_internal
 
@@ -306,6 +310,8 @@ services:
     mem_limit: 256m
     ports:
       - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
+    volumes:
+      - ./infra/observability/grafana/provisioning:/etc/grafana/provisioning:ro
     networks:
       - ffapp_internal
 

@@ -1,0 +1,56 @@
+{
+  "id": null,
+  "uid": "linzer-hub-slo",
+  "title": "Linzer Hub — SLO & Resilience Overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Gateway Request Rate (req/s)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum(rate(gw_http_requests_total[1m])) by (status)", "legendFormat": "{{status}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Gateway Request Latency Avg (ms)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate(gw_http_request_duration_ms_sum[5m])) / clamp_min(sum(rate(gw_http_request_duration_ms_count[5m])), 1)",
+          "legendFormat": "avg_ms"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "BL Circuit Breaker State (0=closed, 1=open, 2=half_open)",
+      "gridPos": { "x": 0, "y": 8, "w": 8, "h": 6 },
+      "targets": [{ "expr": "gw_bl_circuit_breaker_state", "legendFormat": "state" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Gateway 5xx Errors Total",
+      "gridPos": { "x": 8, "y": 8, "w": 8, "h": 6 },
+      "targets": [{ "expr": "gw_http_errors_5xx_total", "legendFormat": "5xx" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Service Resident Memory (MiB)",
+      "gridPos": { "x": 16, "y": 8, "w": 8, "h": 6 },
+      "targets": [
+        { "expr": "gw_process_resident_memory_bytes / 1048576", "legendFormat": "gw" },
+        { "expr": "bl_process_resident_memory_bytes / 1048576", "legendFormat": "bl" }
+      ]
+    }
+  ]
+}

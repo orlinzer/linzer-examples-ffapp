@@ -13,7 +13,7 @@ This directory contains the **Requirements** for **Linzer Examples Full Featured
 | [non-functional-requirements.md](./non-functional-requirements.md)                   | Quantifiable quality attributes — security, privacy, compliance, performance, reliability, observability, accessibility, and i18n.                | `NFR-*`          |
 | [architectural-technical-requirements.md](./architectural-technical-requirements.md) | Structural architecture boundaries, hexagonal ports, multi-repo contracts, local $0 infrastructure, CI/CD, and OS/store technical specifications. | `ARC-*`, `TEC-*` |
 | [requirements-verification.md](./requirements-verification.md)                       | Verification results covering conflicts, duplications, taxonomy, ISO/IEC/IEEE 29148 quality criteria, and end-to-end traceability.                | Audit Report     |
-| [implementation-status.md](./implementation-status.md)                               | Live per-requirement implementation tracker (`14` Implemented, `42` Partial, `121` Planned at `v0.1.0`) linked to code and Stage 1 tests.         | Status Tracker   |
+| [implementation-status.md](./implementation-status.md)                               | Live per-requirement implementation tracker (`131` Implemented, `9` Partial, `37` Planned at `v1.0.0`) linked to code and Stage 6 tests.          | Status Tracker   |
 
 ---
 
@@ -31,9 +31,9 @@ This directory contains the **Requirements** for **Linzer Examples Full Featured
 
 Every requirement row in the tables across this directory carries a live `Status` column synchronized with [implementation-status.md](./implementation-status.md):
 
-- **`Implemented (v0.1.0)`** — Complete requirement verified in Stage 0–1 (`v0.1.0`).
-- **`Partial (v0.1.0 -> SX)`** — Working Stage 1 foundation live and verified in `v0.1.0`; remaining criteria ship in Stage `X` (`S2`–`S8`).
-- **`Planned (SX)`** — Designed in [`docs/design/`](../design/README.md) (`100%` coverage); scheduled for implementation in Stage `X` per [roadmap.md](../plans/roadmap.md).
+- **`Implemented (v1.0.0)`** — Complete requirement verified in Stages 0–6 (`v0.1.0`–`v1.0.0`).
+- **`Partial (v0.1.0–v0.5.0 -> SX)`** — Working foundation live and verified; remaining Phase 2 criteria ship in Stage `X` (`S7A`–`S8`).
+- **`Planned (SX)`** — Designed in [`docs/design/`](../design/README.md) (`100%` coverage); scheduled for Phase 2 implementation in Stage `X` (`S7A`–`S8`) per [roadmap.md](../plans/roadmap.md).
 
 ### Priority Classification (MoSCoW)
 

@@ -8,7 +8,7 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ## Table of Contents
 
-1. [What Is Available Today (`v0.5.0`)](#1-what-is-available-today-v050)
+1. [What Is Available Today (`v1.0.0`)](#1-what-is-available-today-v100)
 2. [Prerequisites](#2-prerequisites)
 3. [Quickstart (5 Minutes)](#3-quickstart-5-minutes)
 4. [Services, Ports & Endpoints Reference](#4-services-ports--endpoints-reference)
@@ -20,14 +20,14 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ---
 
-## 1. What Is Available Today (`v0.5.0`)
+## 1. What Is Available Today (`v1.0.0`)
 
-The project is currently at **Stage 5 (`v0.5.0` — Monetization, Quotas & Optional Ad-Policy Reference Flows)**:
+The project is currently at **Stage 6 (`v1.0.0` — Observability, Resilience & Production Ops — Core Portfolio Release)**:
 
-- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443` with HSTS + `Permissions-Policy`, plus `wss://localhost:8443/ws`), Next.js 15 App Router SSR Web UI & PWA (`-web` with per-request nonce `Content-Security-Policy`, `/billing`, `/sw.js`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`), public NestJS + Fastify Gateway (`-gw` with Ed25519 JWKS verification, `Idempotency-Key`, `ETag`/`If-Match`, WebSocket/SSE fanout, billing/webhook/SSV routes, `/ads.txt` & `/app-ads.txt`, RFC 8594 deprecation headers, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with unified 9-state billing machine, extensible usage-quota meters, signed test ad SSV, BullMQ `exports`/`media-scan`/`imports`/`webhooks` workers, Postgres RLS, Argon2id, Mailpit SMTP with RFC 8058 headers & AES-256-GCM encryption), PgBouncer + PostgreSQL 17, Redis 7.4, MinIO, and Mailpit.
-- **Interactive Web & Desktop Capabilities Today:** Plans & Billing Policy ([https://localhost:8443/billing](https://localhost:8443/billing)), Public showcase ([https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)), Help & FAQ ([https://localhost:8443/help](https://localhost:8443/help)), Public Status ([https://localhost:8443/status](https://localhost:8443/status)), Legal & OSS routes (`/privacy`, `/terms`, `/imprint`, `/licenses`), System Admin Console ([https://localhost:8443/admin](https://localhost:8443/admin) with Users/Workspaces, Audit Logs, Moderation Queue & DLQ Replay), **Plans, Quotas & Monetization (`BillingMonetizationPanel`)**, **Workspace Hub (`WorkspaceHubPanel`)**, **Notification Center**, **Compliance & Support Panel**, **Equal-Weight Cookie Consent Banner**, **Identity & Account Panel (`AuthAccountPanel`)**, and `/account-deletion`.
-- **Native Desktop, Mobile & Cloud Ready:** Hardened Electron 35 desktop client (`-desktop` with Stage 5 billing/quota panel), Expo SDK 52 React Native mobile client (`-mobile` with unified entitlement store, test AdMob policy check & Restore Purchases), break-glass JWKS rotation ([break-glass-key-rotation.md](../operations/break-glass-key-rotation.md)) & email deliverability docs ([email-deliverability.md](../operations/email-deliverability.md)), and Helm 3 umbrella chart + ArgoCD/Flux GitOps manifests (`-deploy`).
-- **Roadmap Note:** Observability (`v1.0.0`), AI RAG, and WebRTC rooms roll out across **Stage 6 (`v1.0.0`) – Stage 8 (`v1.2.0`)** per [the Staged Roadmap](../plans/roadmap.md).
+- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443` with HSTS + `Permissions-Policy`, Gzip, `limit_req` rate limiting, OWASP edge WAF blocking SQLi/XSS/LFI, `/_next/static/` immutable caching, and `wss://localhost:8443/ws`), Next.js 15 App Router SSR Web UI & PWA (`-web` with per-request nonce `Content-Security-Policy`, disabled public source maps, `/billing`, `/sw.js`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`), public NestJS + Fastify Gateway (`-gw` with Ed25519 JWKS verification, Prometheus `/metrics`, `426` force-update gate, outbound circuit breaker, `Idempotency-Key`, `ETag`/`If-Match`, WebSocket/SSE fanout, billing/webhook/SSV routes, `/ads.txt` & `/app-ads.txt`, RFC 8594 deprecation headers, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with feature flags & percentage rollouts, consent-gated analytics & PII-masked replays, `ffapp_retention` purge jobs, unified 9-state billing machine, usage-quota meters, signed test ad SSV, BullMQ workers, Postgres RLS, Argon2id, Mailpit SMTP with RFC 8058 headers & AES-256-GCM encryption), PgBouncer + PostgreSQL 17, Redis 7.4, MinIO, Mailpit, and opt-in OTel/Prometheus/Grafana SLO dashboards (`--profile observability`).
+- **Interactive Web & Desktop Capabilities Today:** Plans & Billing Policy ([https://localhost:8443/billing](https://localhost:8443/billing)), Public showcase ([https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)), Help & FAQ ([https://localhost:8443/help](https://localhost:8443/help)), Public Status ([https://localhost:8443/status](https://localhost:8443/status)), Legal & OSS routes (`/privacy`, `/terms`, `/imprint`, `/licenses`), System Admin Console ([https://localhost:8443/admin](https://localhost:8443/admin) with Users/Workspaces, Audit Logs, Moderation Queue, DLQ Replay, Feature Flags, Min Client Versions, Retention Purge & PII-masked Replays), **Plans, Quotas & Monetization (`BillingMonetizationPanel`)**, **Workspace Hub (`WorkspaceHubPanel`)**, **Notification Center**, **Compliance & Support Panel**, **Equal-Weight Cookie Consent Banner**, **Identity & Account Panel (`AuthAccountPanel`)**, and `/account-deletion`.
+- **Native Desktop, Mobile, Ops & Cloud Ready:** Hardened Electron 35 desktop client (`-desktop`), Expo SDK 52 React Native mobile client (`-mobile`), encrypted backup/restore drill (`./scripts/backup-restore-drill.sh` `< 60s`), private sourcemap archival (`./scripts/archive-sourcemaps.sh`), break-glass JWKS rotation ([break-glass-key-rotation.md](../operations/break-glass-key-rotation.md)), email deliverability docs ([email-deliverability.md](../operations/email-deliverability.md)), and Helm 3 umbrella chart + ArgoCD/Flux GitOps manifests (`-deploy`).
+- **Phase 2 Roadmap:** AI Assistant & Tenant RAG (`v1.1.0`), WebRTC Real-Time Rooms (`v1.1.0`), and native store release polish (`v1.2.0`) roll out across **Stage 7A – Stage 8** per [the Staged Roadmap](../plans/roadmap.md).
 
 ---
 
@@ -84,7 +84,7 @@ This runs two steps automatically:
 ./run.sh seed
 ```
 
-Inside the `-bl` container, this executes `npx tsx scripts/migrate.ts` followed by `npx tsx scripts/seed.ts`, applying `0001_stage1_init.sql`, `0002_stage2_identity.sql`, `0003_stage3_workspace_core.sql`, and `0004_stage4_security_compliance.sql` and seeding the 6 reference personas, 2 workspaces, 3 starter items, 5 localized FAQ articles, status notices, 3 billing plans, 4 feature flags, and 2 legal documents. Running `./run.sh seed` multiple times is safe and idempotent.
+Inside the `-bl` container, this executes `npx tsx scripts/migrate.ts` followed by `npx tsx scripts/seed.ts`, applying `0001_stage1_init.sql` through `0006_stage6_observability_ops.sql` and seeding the 6 reference personas, 2 workspaces, 3 starter items, 5 localized FAQ articles, status notices, 3 billing plans, feature flags, min client version config, and 2 legal documents. Running `./run.sh seed` multiple times is safe and idempotent.
 
 ### 3.5 Open the Application
 

@@ -4,7 +4,7 @@
 
 Full-featured, multi-platform reference application (**Linzer Hub**) showcasing production software engineering across architecture, hexagonal boundaries, automated verification, security, observability, CI/CD, and developer experience on a **\$0 local budget**.
 
-**Status:** **Stage 0 (`v0.0.1`) – Stage 5 (`v0.5.0` — Monetization, Quotas & Optional Ad-Policy Reference Flows) Complete & Verified** — [ADRs (`ADR-001`–`008`)](./docs/adr/README.md), [SDLC Workflow](./docs/workflow/sdlc.md), [Planning](./docs/plans/README.md), [Requirements (`195` IDs)](./docs/requirements/README.md), [System Design (`70` `DES-*` specs)](./docs/design/README.md), and the live Stage 5 stack ([Stage 5 Report](./docs/design/stage-5-verification.md)) are verified green (`326.39 MiB` live base RSS vs. `2,048 MiB` ceiling; `112` Implemented / `20` Partial / `45` Planned across `177` requirements) — ready for **Stage 6 (`v1.0.0`)**.
+**Status:** **Stages 0–6 (`v0.0.1` – `v1.0.0` Core Portfolio Release) Complete & Verified** — [ADRs (`ADR-001`–`008`)](./docs/adr/README.md), [SDLC Workflow](./docs/workflow/sdlc.md), [Planning](./docs/plans/README.md), [Requirements (`195` IDs)](./docs/requirements/README.md), [System Design (`70` `DES-*` specs)](./docs/design/README.md), and the live `v1.0.0` stack ([Stage 6 Report](./docs/design/stage-6-verification.md)) are verified green (`397.58 MiB` live base RSS vs. `2,048 MiB` ceiling; `131` Implemented / `9` Partial / `37` Planned across `177` requirements; `0` open `S1`–`S6` items) — ready for Phase 2 (`v1.1.0`+).
 
 ---
 
@@ -111,7 +111,7 @@ Architectural choices are recorded formally in [`docs/adr/`](./docs/adr/README.m
 | **Local Development**    | [Dev, Clients & Deploy](./docs/usage/local-development.md)                         | Submodule workflow, OpenAPI codegen, host dev, Desktop/Mobile, Helm |
 | **Workflow & Scripts**   | [SDLC](./docs/workflow/sdlc.md) · [Scripts](./docs/workflow/scripts-convention.md) | 7-stage SDLC model and `./run.sh` CLI contract                      |
 | **Planning & Reqs**      | [Plans](./docs/plans/README.md) · [Requirements](./docs/requirements/README.md)    | Scope, `$0` budget, roadmap (`v0.0.1`–`v1.0.0`), `195` requirements |
-| **System Design & ADRs** | [Design](./docs/design/README.md) · [ADRs](./docs/adr/README.md)                   | `70` `DES-*` specs, Stage 1–4 verification, `ADR-001`–`008`         |
+| **System Design & ADRs** | [Design](./docs/design/README.md) · [ADRs](./docs/adr/README.md)                   | `70` `DES-*` specs, Stages 1–6 verification, `ADR-001`–`008`        |
 
 ---
 

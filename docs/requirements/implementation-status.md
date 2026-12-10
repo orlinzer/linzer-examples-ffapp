@@ -1,24 +1,24 @@
-# Requirements Implementation Status (`v0.5.0`) — Linzer Examples Full Featured Application
+# Requirements Implementation Status (`v1.0.0`) — Linzer Examples Full Featured Application
 
-This document tracks per-requirement implementation status across all **177 implementation requirements** (`97 FR`, `37 NFR`, `18 ARC`, `25 TEC`) mapped to **18 stakeholder needs** (`STK-001`–`STK-018`) at **Stage 5 (`v0.5.0` — Monetization, Quotas & Optional Ad-Policy Reference Flows)**.
+This document tracks per-requirement implementation status across all **177 implementation requirements** (`97 FR`, `37 NFR`, `18 ARC`, `25 TEC`) mapped to **18 stakeholder needs** (`STK-001`–`STK-018`) at **Stage 6 (`v1.0.0` — Observability, Resilience & Production Ops — Core Portfolio Release)**.
 
-It mirrors the `Status` column inside [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md), backed by verified code artifacts, tests, and live Docker Compose checks recorded in [stage-1-verification.md](../design/stage-1-verification.md), [stage-2-verification.md](../design/stage-2-verification.md), [stage-3-verification.md](../design/stage-3-verification.md), [stage-4-verification.md](../design/stage-4-verification.md), and [stage-5-verification.md](../design/stage-5-verification.md).
+It mirrors the `Status` column inside [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md), backed by verified code artifacts, tests, and live Docker Compose checks recorded in [stage-1-verification.md](../design/stage-1-verification.md), [stage-2-verification.md](../design/stage-2-verification.md), [stage-3-verification.md](../design/stage-3-verification.md), [stage-4-verification.md](../design/stage-4-verification.md), [stage-5-verification.md](../design/stage-5-verification.md), and [stage-6-verification.md](../design/stage-6-verification.md).
 
 ---
 
-## Executive Scorecard (`v0.5.0`)
+## Executive Scorecard (`v1.0.0`)
 
-| Requirement Category         |   Total | `Implemented (v0.1.0–v0.5.0)` | `Partial (v0.1.0–v0.5.0 -> SX)` | `Planned (S6–S8)` | Spec Source                                                                                                                                 |
-| ---------------------------- | ------: | ----------------------------: | ------------------------------: | ----------------: | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Functional (`FR-*`)**      |      97 |                            67 |                               1 |                29 | [functional-requirements.md](./functional-requirements.md)                                                                                  |
-| **Non-Functional (`NFR-*`)** |      37 |                            19 |                               7 |                11 | [non-functional-requirements.md](./non-functional-requirements.md)                                                                          |
-| **Architectural (`ARC-*`)**  |      18 |                            14 |                               2 |                 2 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#2-architectural-requirements-arc-001--arc-018)          |
-| **Technical (`TEC-*`)**      |      25 |                            12 |                              10 |                 3 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#3-technical--operational-requirements-tec-001--tec-025) |
-| **Total**                    | **177** |                       **112** |                          **20** |            **45** | **All 3 Requirement Suites (100% Tracked)**                                                                                                 |
+| Requirement Category         |   Total | `Implemented (v0.1.0–v1.0.0)` | `Partial (v0.1.0–v0.5.0 -> SX)` | `Planned (S7A–S8)` | Spec Source                                                                                                                                 |
+| ---------------------------- | ------: | ----------------------------: | ------------------------------: | -----------------: | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Functional (`FR-*`)**      |      97 |                            69 |                               0 |                 28 | [functional-requirements.md](./functional-requirements.md)                                                                                  |
+| **Non-Functional (`NFR-*`)** |      37 |                            31 |                               1 |                  5 | [non-functional-requirements.md](./non-functional-requirements.md)                                                                          |
+| **Architectural (`ARC-*`)**  |      18 |                            15 |                               1 |                  2 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#2-architectural-requirements-arc-001--arc-018)          |
+| **Technical (`TEC-*`)**      |      25 |                            16 |                               7 |                  2 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#3-technical--operational-requirements-tec-001--tec-025) |
+| **Total**                    | **177** |                       **131** |                           **9** |             **37** | **All 3 Requirement Suites (100% Tracked; 0 Open `S1`–`S6` Items)**                                                                         |
 
 ### Delivery Stages Breakdown ([roadmap.md](../plans/roadmap.md))
 
-| Stage        | Target Tag | Status at `v0.5.0`    | Requirements Completed at Exit / Scheduled                                            |
+| Stage        | Target Tag | Status at `v1.0.0`    | Requirements Completed at Exit / Scheduled                                            |
 | ------------ | ---------- | --------------------- | ------------------------------------------------------------------------------------- |
 | **Stage 0**  | `v0.0.1`   | `Verified Complete`   | ADRs (`ADR-001`–`008`), 7 submodules initialized                                      |
 | **Stage 1**  | `v0.1.0`   | `Verified Complete`   | `14` `Implemented (v0.1.0)` + `42` active `Partial` foundations                       |
@@ -26,14 +26,14 @@ It mirrors the `Status` column inside [functional-requirements.md](./functional-
 | **Stage 3**  | `v0.3.0`   | `Verified Complete`   | `29` newly `Implemented (v0.3.0)` (`67` cumulative Implemented); `0` open `S3` items  |
 | **Stage 4**  | `v0.4.0`   | `Verified Complete`   | `30` newly `Implemented (v0.4.0)` (`97` cumulative Implemented); `0` open `S4` items  |
 | **Stage 5**  | `v0.5.0`   | `Verified Complete`   | `15` newly `Implemented (v0.5.0)` (`112` cumulative Implemented); `0` open `S5` items |
-| **Stage 6**  | `v1.0.0`   | `Scheduled Next`      | Observability, Resilience, WAF, Backups & Ops (`10` Planned + S6 Partial closures)    |
-| **Stage 7A** | `v1.1.0`   | `Scheduled (Phase 2)` | AI Assistant & Tenant RAG (`10` Planned + S7A Partial closures)                       |
+| **Stage 6**  | `v1.0.0`   | `Verified Complete`   | `19` newly `Implemented (v1.0.0)` (`131` cumulative Implemented); `0` open `S6` items |
+| **Stage 7A** | `v1.1.0`   | `Scheduled (Phase 2)` | AI Assistant & Tenant RAG (`10` Planned + `S7A` Partial closures)                     |
 | **Stage 7B** | `v1.1.0`   | `Scheduled (Phase 2)` | WebRTC Real-Time Rooms (`6` Planned)                                                  |
-| **Stage 8**  | `v1.2.0`   | `Scheduled (Phase 2)` | Native OS Polish & Store Readiness (`19` Planned + S8 Partial closures)               |
+| **Stage 8**  | `v1.2.0`   | `Scheduled (Phase 2)` | Native OS Polish & Store Readiness (`21` Planned + `S8` Partial closures)             |
 
 ---
 
-## 1. Fully Implemented Requirements (`112` IDs — `v0.1.0` through `v0.5.0`)
+## 1. Fully Implemented Requirements (`131` IDs — `v0.1.0` through `v1.0.0`)
 
 Every requirement below meets its acceptance criteria cleanly and is verified by automated tests or live container checks.
 
@@ -151,41 +151,49 @@ Every requirement below meets its acceptance criteria cleanly and is verified by
 | **ARC-007**      | `ARC`    | `Implemented (v0.5.0)` | `-shared` `createEntitlementStore`, `-bl` `entitlement-state.policy.ts` + `BillingService`, `-gw` `BillingController`, WS `entitlement.updated` | Unified 9-state billing machine synchronized across Web, Desktop & Mobile via authoritative `-bl` state                         |
 | **ARC-008**      | `ARC`    | `Implemented (v0.5.0)` | `-shared` `createConsentStore` + `shouldRenderAds`, `-bl` `consent_logs` + `VerifiedAdPolicyAdapter`, `GET /api/v1/ads/config`                  | Default-off CMP consent & COPPA/GDPR-K gating shared across telemetry and ad slots with verified SSV callbacks                  |
 | **TEC-003**      | `TEC`    | `Implemented (v0.5.0)` | `-bl/scripts/seed.ts` (6 personas, 2 workspaces, promos), `/api/v1/dev/simulators/{push,email-bounce,billing-event}` (404 in prod)              | All Stage 2–5 auth, notification & billing edge cases reproducible locally in seconds at `$0` (verified live E2E)               |
+| **FR-TEN-003**   | `FR`     | `Implemented (v1.0.0)` | `-web/src/app/admin/page.tsx`, `-shared` `AdminFlagsReplayPanel.tsx`, `-bl` `OpsObservabilityService`, `-gw` `OpsController`                    | Admin console completes flags, min versions, analytics summary, PII-masked replays & retention trigger with audit trail         |
+| **FR-SUP-006**   | `FR`     | `Implemented (v1.0.0)` | `-gw/src/common/client-version.guard.ts`, `-bl` `system_config_overrides`, `@ffapp/core` `isSemverAtLeast`, `PUT /api/v1/admin/min-versions`    | Outdated `X-Client-Version` blocked with RFC 9457 `426 UPGRADE_REQUIRED`; live reset restores `200` (`stage6-edge` + live E2E)  |
+| **NFR-SEC-012**  | `NFR`    | `Implemented (v1.0.0)` | `01-init.sql` (`ffapp_app` / `ffapp_retention`), `0006_stage6_observability_ops.sql`, `scripts/backup-restore-drill.sh`                         | `DELETE FROM audit_logs` denied on `ffapp_app`; encrypted `pg_dump` AES-256-CBC restore drill passes in `1s` (`< 60s` RTO)      |
+| **NFR-PRV-003**  | `NFR`    | `Implemented (v1.0.0)` | `-shared/packages/core/src/observability/pii-scrubber.ts`, `-bl/src/domain/observability/pii-scrubber.policy.ts`, `-gw` trace scrubber          | Automated tests + live E2E assert zero raw emails/tokens/JWTs emitted in analytics, replays, logs & OTLP spans (`[REDACTED*]`)  |
+| **NFR-PRV-004**  | `NFR`    | `Implemented (v1.0.0)` | `0006_stage6_observability_ops.sql` (`ffapp_retention` grants), `-bl` `OpsObservabilityService.runRetentionPurge`, `POST .../admin/retention`   | Executes scoped `ffapp_retention` cleanup across expired sessions/tokens/analytics while checking `audit_logs` partitions       |
+| **NFR-A11Y-001** | `NFR`    | `Implemented (v1.0.0)` | `@ffapp/tokens` WCAG AA contrast check, `-web/test/a11y-perf.test.tsx`, `WorkspaceHubPanel` & `AdminFlagsReplayPanel`, `-mobile` a11y labels    | Landmark/heading/button-label/RTL accessibility & contrast checks pass in Vitest suites across Web, Shared & Mobile             |
+| **NFR-PERF-001** | `NFR`    | `Implemented (v1.0.0)` | `-web/test/a11y-perf.test.tsx` CWV budgets (`LCP<=2.5s`, `INP<=200ms`, `CLS<=0.1`), `-web` `next build`, `-bl`/`-gw` memory limits              | CWV budgets, `320x100` ad slot layout reservation, bundle size (`169 kB`) & container RSS (`397.58 MiB`) verified green         |
+| **NFR-PERF-003** | `NFR`    | `Implemented (v1.0.0)` | `infra/nginx/nginx.conf` Gzip, `conf.d/default.conf` `/_next/static/` `immutable`, `PgBouncer`, `OpsObservabilityService` Redis invalidation    | Live HTTPS check confirms single `Cache-Control: public, max-age=31536000, immutable` & zero stale config reads after `PATCH`   |
+| **NFR-REL-002**  | `NFR`    | `Implemented (v1.0.0)` | `-bl/src/domain/resilience/circuit-breaker.policy.ts`, `-gw/src/common/circuit-breaker.ts` + `BlClient`, `env.schema.ts` timeouts               | Fault-injection tests confirm 5xx storm opens breaker (`gw_bl_circuit_breaker_state=1`), 4xx never trips & half-open recovers   |
+| **NFR-REL-003**  | `NFR`    | `Implemented (v1.0.0)` | `scripts/backup-restore-drill.sh` (AES-256-CBC / `age` encrypted dump + scratch DB parity restore + `< 60s` RTO assertion)                      | Verified live against running Postgres container: `[6,4,7,54]` row parity restored cleanly in **`1s`** (`< 60s` target)         |
+| **NFR-REL-005**  | `NFR`    | `Implemented (v1.0.0)` | `infra/nginx/nginx.conf` (`$waf_block` map, `limit_req_zone`), `infra/nginx/conf.d/default.conf` (`@waf_blocked` `403`, `limit_req` burst)      | Live HTTPS checks block SQLi, XSS & LFI (`/%2e%2e/%2e%2e/etc/passwd`) with `403` + `X-WAF-Blocked: owasp-crs-edge`              |
+| **NFR-OBS-001**  | `NFR`    | `Implemented (v1.0.0)` | `-gw` & `-bl` `/metrics` + OTLP spans, `infra/observability/{otel-collector.yaml,prometheus.yml,alerts.yml}` & Grafana SLO JSON                 | Live `/metrics` serves HTTP/memory/circuit-breaker metrics; Compose & OTel/Prometheus/Grafana SLO configs wired & validated     |
+| **NFR-OBS-002**  | `NFR`    | `Implemented (v1.0.0)` | `nestjs-pino` structured JSON logs (`trace_id`), `-web/next.config.ts` (`productionBrowserSourceMaps: false`), `scripts/archive-sourcemaps.sh`  | Structured logs verified; `.artifacts/sourcemaps-1.0.0.tar.gz` archived privately with zero public `.map` files in web root     |
+| **NFR-OBS-003**  | `NFR`    | `Implemented (v1.0.0)` | `0006` (`analytics_events`, `session_replays`), `-bl` `OpsObservabilityService`, `-gw` `OpsController`, `-shared` `AdminFlagsReplayPanel`       | Consent-gated analytics/replays reject `consent=false` (`403`), scrub PII (`[REDACTED*]`) & expose admin funnel/replay views    |
+| **ARC-016**      | `ARC`    | `Implemented (v1.0.0)` | `0006` (`system_config_overrides`), `-bl` `OpsObservabilityService.getCachedPublicConfig`, `-gw` `MetaController`/`ClientVersionGuard`          | Redis-cached public config, deterministic rollout hashing (`subject_id`), instant admin invalidation & `426` force-update gate  |
+| **TEC-006**      | `TEC`    | `Implemented (v1.0.0)` | Root + 7 repo `.github/workflows/ci.yml` pipelines (lint/typecheck/boundaries/test/Gitleaks/Trivy/observability/sourcemap hygiene + Dependabot) | Local `./run.sh test` + `deploy-lint` + `validate-sh` + E2E + GitHub Actions CI green on both `dev` and `main`                  |
+| **TEC-014**      | `TEC`    | `Implemented (v1.0.0)` | `infra/nginx/{nginx.conf,conf.d/default.conf}` (TLS `:8443`, Gzip, `limit_req`, OWASP edge WAF `@waf_blocked`, immutable `/_next/static/`)      | Live Nginx serves HTTPS `:8443`, enforces WAF `403` + rate limits, hides upstream duplicates & sets `immutable` cache headers   |
+| **TEC-015**      | `TEC`    | `Implemented (v1.0.0)` | `scripts/backup-restore-drill.sh`, `scripts/rotate-jwks.sh`, `docs/operations/break-glass-key-rotation.md`                                      | Encrypted backup/restore drill (`1s < 60s`) & break-glass JWKS rotation runbook both verified executable against live stack     |
+| **TEC-017**      | `TEC`    | `Implemented (v1.0.0)` | `-web/next.config.ts` (`productionBrowserSourceMaps: false`), `scripts/archive-sourcemaps.sh` -> `.artifacts/sourcemaps-1.0.0.tar.gz`           | Archived private build symbols into `.artifacts/` and enforced zero `.map` exposure under `linzer-examples-ffapp-web/public/`   |
 
 ---
 
-## 2. Partially Implemented Foundations (`20` IDs — `v0.1.0–v0.5.0 -> S6–S8`)
+## 2. Partially Implemented Foundations (`9` IDs — `v0.1.0–v0.5.0 -> S7A–S8`)
 
-These requirements have live working foundations (code, schema, configuration, or tests) already present at `v0.5.0`, while remaining acceptance criteria are scheduled in the indicated stage:
+These requirements have live working foundations (code, schema, configuration, or tests) already present at `v1.0.0`, while remaining acceptance criteria are scheduled in Phase 2 stages (`S7A`–`S8`):
 
-| ID               | Status                    | Live at `v0.5.0` (Code & Tests)                                                                                                  | Remaining Work & Target Stage                                                  |
-| ---------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| **FR-TEN-003**   | `Partial (v0.4.0 -> S6)`  | Live `/admin` console, `/api/v1/admin/{users,workspaces,audit-logs,reports,status/incidents,dlq}` & moderation/DLQ replay panels | Live feature-flag toggles & Stage 6 ops console polish (`Stage 6`)             |
-| **NFR-SEC-011**  | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"` (`mobile.test.ts`)                                  | R8/ProGuard shrinking rules & WebView allowlist tests (`Stage 8`)              |
-| **NFR-SEC-012**  | `Partial (v0.3.0 -> S6)`  | Separate `ffapp`, `ffapp_app` & `ffapp_retention` roles (`01-init.sql`); `DELETE FROM audit_logs` denied on `ffapp_app`          | Encrypted `age` database backups & restore automation (`Stage 6`)              |
-| **NFR-PRV-003**  | `Partial (v0.1.0 -> S6)`  | `nestjs-pino` log redaction paths (`authorization`, `cookie`, `*.password`, `*.secret`, `*.token`) in `-gw`/`-bl`                | OTel attribute & `rrweb` session-replay scrubbing tests (`Stage 6`)            |
-| **NFR-A11Y-001** | `Partial (v0.3.0 -> S6)`  | WCAG AA `>= 4.5:1` contrast, keyboard `Cmd/Ctrl+K` dialog landmarks in `WorkspaceHubPanel` & `allowFontScaling` in `-mobile`     | Automated Playwright + `axe-core` accessibility CI gate (`Stage 6`)            |
-| **NFR-PERF-003** | `Partial (v0.1.0 -> S6)`  | `PgBouncer` transaction pooling (`:6432`) & `statement_timeout = '10s'` on `ffapp_app` (`01-init.sql`)                           | Nginx Brotli/Gzip, immutable `Cache-Control` & Redis cache busting (`Stage 6`) |
-| **NFR-OBS-001**  | `Partial (v0.1.0 -> S6)`  | `RequestIdInterceptor` propagates `x-request-id` & `traceparent` (`-gw` -> `-bl`) + `--profile observability` stack              | OTel trace exporter SDK & Prometheus SLO dashboards/alerts (`Stage 6`)         |
-| **NFR-OBS-002**  | `Partial (v0.1.0 -> S6)`  | `nestjs-pino` structured JSON logs in `-gw` & `-bl` with request context                                                         | Crash symbolication source-map/dSYM/R8 archive pipeline (`Stage 6`)            |
-| **ARC-002**      | `Partial (v0.5.0 -> S7A)` | Auth, Email, SMS, OIDC, Queue, Crypto, Storage, Malware, Attestation, Billing & Ad adapters wired behind ports (`depcruise` `0`) | Live Ollama AI/RAG adapters (`Stage 7A`)                                       |
-| **ARC-016**      | `Partial (v0.1.0 -> S6)`  | Live `GET /api/v1/config` served from `feature_flags` & `legal_documents` tables (`-bl` -> `-gw`)                                | Redis cache layer, percentage rollouts & force-update gate (`Stage 6`)         |
-| **TEC-006**      | `Partial (v0.2.0 -> S6)`  | `.github/workflows/ci.yml` across all 8 repos + Stage 2 `security` job (Gitleaks + Trivy + Dependabot)                           | Playwright browser E2E, Lighthouse CWV & `axe-core` gates (`Stage 6`)          |
-| **TEC-015**      | `Partial (v0.4.0 -> S6)`  | `scripts/rotate-jwks.sh`, `/internal/v1/admin/jwks/rotate` & `docs/operations/break-glass-key-rotation.md` verified (`v0.4.0`)   | Encrypted `age` database backup & restore drill (`Stage 6`)                    |
-| **TEC-019**      | `Partial (v0.5.0 -> S8)`  | Live `/ads.txt` & `/app-ads.txt` served (`200 text/plain`) via `-gw` `AdsPolicyController` & Nginx                               | Apple `apple-app-site-association` & Android `assetlinks.json` (`Stage 8`)     |
-| **TEC-010**      | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` injects `PrivacyInfo.xcprivacy` & iOS encryption/tracking plist keys                   | App Privacy / Data Safety inventory tables & review notes (`Stage 8`)          |
-| **TEC-011**      | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"`                                                     | R8 rules, foreground services & CallKit/WidgetKit targets (`Stage 8`)          |
-| **TEC-014**      | `Partial (v0.1.0 -> S6)`  | `nginx:1.27-alpine` HTTPS `:8443`, security headers, unbuffered `/api/` & `/ws` + `crs-setup.conf` scaffold                      | `owasp/modsecurity-crs:4-nginx-alpine` WAF blocking & Brotli/Gzip (`Stage 6`)  |
-| **TEC-016**      | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` configures iOS ATS & `network_security_config.xml` (`cleartext: false`)                | iOS release signing & store binary validation (`Stage 8`)                      |
-| **TEC-021**      | `Partial (v0.1.0 -> S8)`  | `-desktop` Zod-validated IPC channels for `dialog`, `notify`, `updater`, `deeplink` (`src/preload/channels.ts`)                  | Live Electron auto-update feed, WebOTP & Expo native bindings (`Stage 8`)      |
-| **TEC-022**      | `Partial (v0.1.0 -> S7A)` | `pgvector` container image + `CREATE EXTENSION vector` in `infra/postgres/init/01-init.sql`                                      | `VECTOR(768)` HNSW tables & Reciprocal Rank Fusion RAG (`Stage 7A`)            |
-| **TEC-023**      | `Partial (v0.1.0 -> S8)`  | `PostGIS` installed (`postgresql-17-postgis-3`) + `CREATE EXTENSION postgis` in `01-init.sql`                                    | MapLibre spatial queries, `.ics`/RRULE, QR & Whisper STT (`Stage 8`)           |
+| ID              | Status                    | Live at `v1.0.0` (Code & Tests)                                                                                                  | Remaining Work & Target Stage                                              |
+| --------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **NFR-SEC-011** | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"` (`mobile.test.ts`)                                  | R8/ProGuard shrinking rules & WebView allowlist tests (`Stage 8`)          |
+| **ARC-002**     | `Partial (v0.5.0 -> S7A)` | Auth, Email, SMS, OIDC, Queue, Crypto, Storage, Malware, Attestation, Billing & Ad adapters wired behind ports (`depcruise` `0`) | Live Ollama AI/RAG adapters (`Stage 7A`)                                   |
+| **TEC-019**     | `Partial (v0.5.0 -> S8)`  | Live `/ads.txt` & `/app-ads.txt` served (`200 text/plain`) via `-gw` `AdsPolicyController` & Nginx                               | Apple `apple-app-site-association` & Android `assetlinks.json` (`Stage 8`) |
+| **TEC-010**     | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` injects `PrivacyInfo.xcprivacy` & iOS encryption/tracking plist keys                   | App Privacy / Data Safety inventory tables & review notes (`Stage 8`)      |
+| **TEC-011**     | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"`                                                     | R8 rules, foreground services & CallKit/WidgetKit targets (`Stage 8`)      |
+| **TEC-016**     | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` configures iOS ATS & `network_security_config.xml` (`cleartext: false`)                | iOS release signing & store binary validation (`Stage 8`)                  |
+| **TEC-021**     | `Partial (v0.1.0 -> S8)`  | `-desktop` Zod-validated IPC channels for `dialog`, `notify`, `updater`, `deeplink` (`src/preload/channels.ts`)                  | Live Electron auto-update feed, WebOTP & Expo native bindings (`Stage 8`)  |
+| **TEC-022**     | `Partial (v0.1.0 -> S7A)` | `pgvector` container image + `CREATE EXTENSION vector` in `infra/postgres/init/01-init.sql`                                      | `VECTOR(768)` HNSW tables & Reciprocal Rank Fusion RAG (`Stage 7A`)        |
+| **TEC-023**     | `Partial (v0.1.0 -> S8)`  | `PostGIS` installed (`postgresql-17-postgis-3`) + `CREATE EXTENSION postgis` in `01-init.sql`                                    | MapLibre spatial queries, `.ics`/RRULE, QR & Whisper STT (`Stage 8`)       |
 
 ---
 
-## 3. Planned Requirements by Stage (`45` IDs — `S6` through `S8`)
+## 3. Planned Requirements by Stage (`37` IDs — `S7A` through `S8`)
 
-All remaining requirements below are `100%` specified in `docs/requirements/` and designed in [`docs/design/`](../design/README.md), scheduled across Stages 6–8 in [roadmap.md](../plans/roadmap.md) (`0` Stage 5 items remain):
+All remaining requirements below belong exclusively to Phase 2 (`S7A`–`S8`), specified in `docs/requirements/` and designed in [`docs/design/`](../design/README.md) (**`0` Stage 6 items remain**):
 
 | ID               | Category | Priority | Status          | Target Stage & Multi-Stage Notes                                    |
 | ---------------- | -------- | -------- | --------------- | ------------------------------------------------------------------- |
@@ -215,23 +223,15 @@ All remaining requirements below are `100%` specified in `docs/requirements/` an
 | **FR-AI-004**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — Tenant/ACL RAG citations & floor refusal      |
 | **FR-AI-005**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — SSE token streaming, stop/regen & feedback    |
 | **FR-AI-006**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — AI token/rate meters on `FR-BILL-007`         |
-| **FR-SUP-006**   | `FR`     | `Must`   | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Backend-driven minimum client force-update     |
 | **FR-SUP-007**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Throttled SKStoreReview / Play In-App Review   |
 | **FR-SUP-009**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Signed Desktop update feed & prompt            |
 | **NFR-SEC-014**  | `NFR`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile switcher blur & Android `FLAG_SECURE`   |
 | **NFR-SEC-015**  | `NFR`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — AI prompt-injection & output safety suite     |
 | **NFR-PRV-002**  | `NFR`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — PII redaction & zero third-party AI training  |
-| **NFR-PRV-004**  | `NFR`    | `Must`   | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Scheduled TTL purge & `ffapp_retention` drops  |
-| **NFR-PERF-001** | `NFR`    | `Should` | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Web CWV Lighthouse CI, virtual list & RSS      |
 | **NFR-PERF-004** | `NFR`    | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — WebRTC `getStats()` QoS & adaptive bitrate    |
-| **NFR-REL-002**  | `NFR`    | `Must`   | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Outbound timeouts, jittered backoff & breakers |
-| **NFR-REL-003**  | `NFR`    | `Must`   | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Encrypted backups & `< 60s` restore drill      |
-| **NFR-REL-005**  | `NFR`    | `Should` | `Planned (S6)`  | Stage 6 (`v1.0.0`) — ModSecurity OWASP CRS WAF & DDoS flood tests   |
-| **NFR-OBS-003**  | `NFR`    | `Should` | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Product analytics taxonomy, masked replay      |
 | **NFR-OBS-004**  | `NFR`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — AI retrieval `Recall@k`/MRR & safety CI evals |
 | **ARC-012**      | `ARC`    | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — WebRTC signaling, `coturn` & LiveKit SFU      |
 | **ARC-013**      | `ARC`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — Tenant-isolated AI/RAG & tool-call firewall   |
-| **TEC-017**      | `TEC`    | `Must`   | `Planned (S6)`  | Stage 6 (`v1.0.0`) — Crash symbolication maps/dSYM/R8 pipeline      |
 | **TEC-018**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — TestFlight & Google Play CI release templates  |
 | **TEC-020**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — ASO metadata & dev cert renewal checklist      |
 
@@ -239,7 +239,7 @@ All remaining requirements below are `100%` specified in `docs/requirements/` an
 
 ## 4. Maintenance Rule (Per-Stage Exit Gate)
 
-At the close of every roadmap stage (`S6`–`S8`), update **both**:
+At the close of every roadmap stage (`S7A`–`S8`), update **both**:
 
 1. The `Status` column in [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md).
 2. This tracker (`docs/requirements/implementation-status.md`) alongside the stage verification report in [`docs/design/`](../design/README.md).

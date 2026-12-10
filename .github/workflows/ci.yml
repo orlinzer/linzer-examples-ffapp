@@ -24,6 +24,13 @@ jobs:
       - run: ./run.sh validate-md
       - run: docker compose config >/dev/null
       - run: ./run.sh deploy-lint
+      - name: Verify Stage 6 Observability Configs & Sourcemap Hygiene (TEC-006 / TEC-014)
+        run: |
+          test -f infra/observability/otel-collector.yaml
+          test -f infra/observability/prometheus.yml
+          test -f infra/observability/alerts.yml
+          test -f infra/observability/grafana/provisioning/dashboards/linzer-hub-slo.json
+          ./scripts/archive-sourcemaps.sh
 
   security:
     runs-on: ubuntu-latest
