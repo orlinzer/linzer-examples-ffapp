@@ -1,39 +1,39 @@
-# Requirements Implementation Status (`v1.0.0`) — Linzer Examples Full Featured Application
+# Requirements Implementation Status (`v1.1.0`) — Linzer Examples Full Featured Application
 
-This document tracks per-requirement implementation status across all **177 implementation requirements** (`97 FR`, `37 NFR`, `18 ARC`, `25 TEC`) mapped to **18 stakeholder needs** (`STK-001`–`STK-018`) at **Stage 6 (`v1.0.0` — Observability, Resilience & Production Ops — Core Portfolio Release)**.
+This document tracks per-requirement implementation status across all **177 implementation requirements** (`97 FR`, `37 NFR`, `18 ARC`, `25 TEC`) mapped to **18 stakeholder needs** (`STK-001`–`STK-018`) at **Stage 7A (`v1.1.0` — AI Assistant & Tenant-Isolated RAG)**.
 
-It mirrors the `Status` column inside [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md), backed by verified code artifacts, tests, and live Docker Compose checks recorded in [stage-1-verification.md](../design/stage-1-verification.md), [stage-2-verification.md](../design/stage-2-verification.md), [stage-3-verification.md](../design/stage-3-verification.md), [stage-4-verification.md](../design/stage-4-verification.md), [stage-5-verification.md](../design/stage-5-verification.md), and [stage-6-verification.md](../design/stage-6-verification.md).
+It mirrors the `Status` column inside [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md), backed by verified code artifacts, tests, and live Docker Compose checks recorded in [stage-1-verification.md](../design/stage-1-verification.md), [stage-2-verification.md](../design/stage-2-verification.md), [stage-3-verification.md](../design/stage-3-verification.md), [stage-4-verification.md](../design/stage-4-verification.md), [stage-5-verification.md](../design/stage-5-verification.md), [stage-6-verification.md](../design/stage-6-verification.md), and [stage-7a-verification.md](../design/stage-7a-verification.md).
 
 ---
 
-## Executive Scorecard (`v1.0.0`)
+## Executive Scorecard (`v1.1.0` — Stage 7A)
 
-| Requirement Category         |   Total | `Implemented (v0.1.0–v1.0.0)` | `Partial (v0.1.0–v0.5.0 -> SX)` | `Planned (S7A–S8)` | Spec Source                                                                                                                                 |
+| Requirement Category         |   Total | `Implemented (v0.1.0–v1.1.0)` | `Partial (v0.1.0–v0.5.0 -> S8)` | `Planned (S7B–S8)` | Spec Source                                                                                                                                 |
 | ---------------------------- | ------: | ----------------------------: | ------------------------------: | -----------------: | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Functional (`FR-*`)**      |      97 |                            69 |                               0 |                 28 | [functional-requirements.md](./functional-requirements.md)                                                                                  |
-| **Non-Functional (`NFR-*`)** |      37 |                            31 |                               1 |                  5 | [non-functional-requirements.md](./non-functional-requirements.md)                                                                          |
-| **Architectural (`ARC-*`)**  |      18 |                            15 |                               1 |                  2 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#2-architectural-requirements-arc-001--arc-018)          |
-| **Technical (`TEC-*`)**      |      25 |                            16 |                               7 |                  2 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#3-technical--operational-requirements-tec-001--tec-025) |
-| **Total**                    | **177** |                       **131** |                           **9** |             **37** | **All 3 Requirement Suites (100% Tracked; 0 Open `S1`–`S6` Items)**                                                                         |
+| **Functional (`FR-*`)**      |      97 |                            75 |                               0 |                 22 | [functional-requirements.md](./functional-requirements.md)                                                                                  |
+| **Non-Functional (`NFR-*`)** |      37 |                            34 |                               1 |                  2 | [non-functional-requirements.md](./non-functional-requirements.md)                                                                          |
+| **Architectural (`ARC-*`)**  |      18 |                            17 |                               0 |                  1 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#2-architectural-requirements-arc-001--arc-018)          |
+| **Technical (`TEC-*`)**      |      25 |                            17 |                               6 |                  2 | [architectural-technical-requirements.md](./architectural-technical-requirements.md#3-technical--operational-requirements-tec-001--tec-025) |
+| **Total**                    | **177** |                       **143** |                           **7** |             **27** | **All 3 Requirement Suites (100% Tracked; 0 Open `S1`–`S7A` Items)**                                                                        |
 
 ### Delivery Stages Breakdown ([roadmap.md](../plans/roadmap.md))
 
-| Stage        | Target Tag | Status at `v1.0.0`    | Requirements Completed at Exit / Scheduled                                            |
-| ------------ | ---------- | --------------------- | ------------------------------------------------------------------------------------- |
-| **Stage 0**  | `v0.0.1`   | `Verified Complete`   | ADRs (`ADR-001`–`008`), 7 submodules initialized                                      |
-| **Stage 1**  | `v0.1.0`   | `Verified Complete`   | `14` `Implemented (v0.1.0)` + `42` active `Partial` foundations                       |
-| **Stage 2**  | `v0.2.0`   | `Verified Complete`   | `24` newly `Implemented (v0.2.0)` (`38` cumulative Implemented); `0` open `S2` items  |
-| **Stage 3**  | `v0.3.0`   | `Verified Complete`   | `29` newly `Implemented (v0.3.0)` (`67` cumulative Implemented); `0` open `S3` items  |
-| **Stage 4**  | `v0.4.0`   | `Verified Complete`   | `30` newly `Implemented (v0.4.0)` (`97` cumulative Implemented); `0` open `S4` items  |
-| **Stage 5**  | `v0.5.0`   | `Verified Complete`   | `15` newly `Implemented (v0.5.0)` (`112` cumulative Implemented); `0` open `S5` items |
-| **Stage 6**  | `v1.0.0`   | `Verified Complete`   | `19` newly `Implemented (v1.0.0)` (`131` cumulative Implemented); `0` open `S6` items |
-| **Stage 7A** | `v1.1.0`   | `Scheduled (Phase 2)` | AI Assistant & Tenant RAG (`10` Planned + `S7A` Partial closures)                     |
-| **Stage 7B** | `v1.1.0`   | `Scheduled (Phase 2)` | WebRTC Real-Time Rooms (`6` Planned)                                                  |
-| **Stage 8**  | `v1.2.0`   | `Scheduled (Phase 2)` | Native OS Polish & Store Readiness (`21` Planned + `S8` Partial closures)             |
+| Stage        | Target Tag | Status at `v1.1.0` (S7A) | Requirements Completed at Exit / Scheduled                                             |
+| ------------ | ---------- | ------------------------ | -------------------------------------------------------------------------------------- |
+| **Stage 0**  | `v0.0.1`   | `Verified Complete`      | ADRs (`ADR-001`–`008`), 7 submodules initialized                                       |
+| **Stage 1**  | `v0.1.0`   | `Verified Complete`      | `14` `Implemented (v0.1.0)` + `42` active `Partial` foundations                        |
+| **Stage 2**  | `v0.2.0`   | `Verified Complete`      | `24` newly `Implemented (v0.2.0)` (`38` cumulative Implemented); `0` open `S2` items   |
+| **Stage 3**  | `v0.3.0`   | `Verified Complete`      | `29` newly `Implemented (v0.3.0)` (`67` cumulative Implemented); `0` open `S3` items   |
+| **Stage 4**  | `v0.4.0`   | `Verified Complete`      | `30` newly `Implemented (v0.4.0)` (`97` cumulative Implemented); `0` open `S4` items   |
+| **Stage 5**  | `v0.5.0`   | `Verified Complete`      | `15` newly `Implemented (v0.5.0)` (`112` cumulative Implemented); `0` open `S5` items  |
+| **Stage 6**  | `v1.0.0`   | `Verified Complete`      | `19` newly `Implemented (v1.0.0)` (`131` cumulative Implemented); `0` open `S6` items  |
+| **Stage 7A** | `v1.1.0`   | `Verified Complete`      | `12` newly `Implemented (v1.1.0)` (`143` cumulative Implemented; `0` open `S7A` items) |
+| **Stage 7B** | `v1.1.0`   | `Scheduled (Phase 2)`    | WebRTC Real-Time Rooms (`6` Planned)                                                   |
+| **Stage 8**  | `v1.2.0`   | `Scheduled (Phase 2)`    | Native OS Polish & Store Readiness (`21` Planned + `7` `S8` Partial closures)          |
 
 ---
 
-## 1. Fully Implemented Requirements (`131` IDs — `v0.1.0` through `v1.0.0`)
+## 1. Fully Implemented Requirements (`143` IDs — `v0.1.0` through `v1.1.0`)
 
 Every requirement below meets its acceptance criteria cleanly and is verified by automated tests or live container checks.
 
@@ -170,76 +170,76 @@ Every requirement below meets its acceptance criteria cleanly and is verified by
 | **TEC-014**      | `TEC`    | `Implemented (v1.0.0)` | `infra/nginx/{nginx.conf,conf.d/default.conf}` (TLS `:8443`, Gzip, `limit_req`, OWASP edge WAF `@waf_blocked`, immutable `/_next/static/`)      | Live Nginx serves HTTPS `:8443`, enforces WAF `403` + rate limits, hides upstream duplicates & sets `immutable` cache headers   |
 | **TEC-015**      | `TEC`    | `Implemented (v1.0.0)` | `scripts/backup-restore-drill.sh`, `scripts/rotate-jwks.sh`, `docs/operations/break-glass-key-rotation.md`                                      | Encrypted backup/restore drill (`1s < 60s`) & break-glass JWKS rotation runbook both verified executable against live stack     |
 | **TEC-017**      | `TEC`    | `Implemented (v1.0.0)` | `-web/next.config.ts` (`productionBrowserSourceMaps: false`), `scripts/archive-sourcemaps.sh` -> `.artifacts/sourcemaps-1.0.0.tar.gz`           | Archived private build symbols into `.artifacts/` and enforced zero `.map` exposure under `linzer-examples-ffapp-web/public/`   |
+| **FR-AI-001**    | `FR`     | `Implemented (v1.1.0)` | `-shared` `EU_AI_ACT_ART50_NOTICE` + `AiProvenanceSchema`, `AiAssistantPanel`, `-bl` `AiRagService` provenance SSE event                        | UI & settings surface upfront EU AI Act Art. 50 disclosure; live SSE chat emits structured provenance JSON (`e2e_stage7a.mjs`)  |
+| **FR-AI-002**    | `FR`     | `Implemented (v1.1.0)` | `-gw` `GET .../ai/settings` & `DELETE .../ai/threads/:tid`, `-bl` `AiRagService`, `AiAssistantPanel`                                            | Settings disclose local Ollama inference + zero training; thread deletion returns `404` afterward (`e2e_stage7a.mjs`)           |
+| **FR-AI-003**    | `FR`     | `Implemented (v1.1.0)` | `0007_stage7a_ai_rag.sql` (`ai_tool_approvals`), `-bl` `AiRagService.decideApproval`, `-gw` `POST .../ai/approvals/:aid`, `AiAssistantPanel`    | Write tool requests (`create_workspace_item`) pause as `pending` until explicit HITL approval executes item creation            |
+| **FR-AI-004**    | `FR`     | `Implemented (v1.1.0)` | `-bl` `document_chunks` (`vector(768)` + `tsvector`), `rag.policy.ts` RRF & floor refusal, `AiAssistantPanel` clickable citations               | Live SSE cites `00000000-...401`, refuses below confidence floor (`min_confidence: 0.99`), blocks cross-tenant queries (`403`)  |
+| **FR-AI-005**    | `FR`     | `Implemented (v1.1.0)` | `-gw` `forwardSsePost` `/api/v1/workspaces/:wid/ai/chat`, `-bl` `ai_threads`/`ai_messages` summary/feedback, `AiAssistantPanel` AbortController | Token-by-token SSE streaming, stop/regenerate UI controls, multi-turn context compaction & `+1`/`-1` message feedback verified  |
+| **FR-AI-006**    | `FR`     | `Implemented (v1.1.0)` | `-bl` `BillingService.consumeQuota` (`ai_tokens` meter), `ai.limits` plan entitlement enforcement (`402`), `AiAssistantPanel` meter badge       | Live inference meters `ai_tokens` onto plan quota ledger and enforces `402` quota cap (`stage7a-ai.integration.test.ts` + E2E)  |
+| **NFR-SEC-015**  | `NFR`    | `Implemented (v1.1.0)` | `-bl/src/domain/ai/safety.policy.ts` (`inspectPromptInjection`, `scrubModelSecrets`), `-bl/test/stage7a-ai-eval.test.ts`                        | Rejects direct/indirect prompt-injection patterns (`PROMPT_INJECTION_BLOCKED`), enforces trust hierarchy & scrubs secrets       |
+| **NFR-PRV-002**  | `NFR`    | `Implemented (v1.1.0)` | `-bl/src/domain/ai/safety.policy.ts` (`redactPiiForInference`), `-bl/src/adapters/ai/ollama-providers.adapter.ts` (`zero_retention`, Ollama)    | Redacts emails/phones/IBANs/JWTs before inference; defaults to local Ollama `local_sandbox` with zero external training         |
+| **NFR-OBS-004**  | `NFR`    | `Implemented (v1.1.0)` | `-bl/src/domain/ai/eval-harness.policy.ts` (`Recall@k`, `MRR`, refusal accuracy), `-bl/test/stage7a-ai-eval.test.ts`, structured AI logs        | Deterministic CI evaluation suite enforces `Recall@k`/`MRR` and safety regression thresholds at $0 (`stage7a-ai-eval.test.ts`)  |
+| **ARC-002**      | `ARC`    | `Implemented (v1.1.0)` | All 11 vendor port interfaces (`Email`/`Sms`/`OIDC`/`Queue`/`Storage`/`Malware`/`Billing`/`Ad`/`Attestation`/`LlmProvider`/`EmbeddingProvider`) | Local Ollama & deterministic CI providers wired cleanly via hexagonal ports (`depcruise` `0` domain/port violations)            |
+| **ARC-013**      | `ARC`    | `Implemented (v1.1.0)` | `document_chunks` RLS + `tenant_id` WHERE filtering, `AiRagService` ACL/RBAC enforcement, HITL approval & step-cap tool firewall                | Cross-tenant vector queries blocked (`403`), write tools gated by HITL approval & `stepCap` verified in unit + live E2E suites  |
+| **TEC-022**      | `TEC`    | `Implemented (v1.1.0)` | `0007_stage7a_ai_rag.sql` (`vector(768)` HNSW cosine index + GIN `tsvector` index), `-bl` `rag.policy.ts` RRF fusion & `AiRagService`           | Pgvector HNSW + FTS hybrid Reciprocal Rank Fusion live in Postgres 17 + verified across `stage7a-ai-eval.test.ts` & live E2E    |
 
 ---
 
-## 2. Partially Implemented Foundations (`9` IDs — `v0.1.0–v0.5.0 -> S7A–S8`)
+## 2. Partially Implemented Foundations (`7` IDs — `v0.1.0–v0.5.0 -> S8`)
 
-These requirements have live working foundations (code, schema, configuration, or tests) already present at `v1.0.0`, while remaining acceptance criteria are scheduled in Phase 2 stages (`S7A`–`S8`):
+These requirements have live working foundations (code, schema, configuration, or tests) already present at Stage 7A (`v1.1.0`), while remaining acceptance criteria are scheduled in Phase 2 Stage 8:
 
-| ID              | Status                    | Live at `v1.0.0` (Code & Tests)                                                                                                  | Remaining Work & Target Stage                                              |
-| --------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| **NFR-SEC-011** | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"` (`mobile.test.ts`)                                  | R8/ProGuard shrinking rules & WebView allowlist tests (`Stage 8`)          |
-| **ARC-002**     | `Partial (v0.5.0 -> S7A)` | Auth, Email, SMS, OIDC, Queue, Crypto, Storage, Malware, Attestation, Billing & Ad adapters wired behind ports (`depcruise` `0`) | Live Ollama AI/RAG adapters (`Stage 7A`)                                   |
-| **TEC-019**     | `Partial (v0.5.0 -> S8)`  | Live `/ads.txt` & `/app-ads.txt` served (`200 text/plain`) via `-gw` `AdsPolicyController` & Nginx                               | Apple `apple-app-site-association` & Android `assetlinks.json` (`Stage 8`) |
-| **TEC-010**     | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` injects `PrivacyInfo.xcprivacy` & iOS encryption/tracking plist keys                   | App Privacy / Data Safety inventory tables & review notes (`Stage 8`)      |
-| **TEC-011**     | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"`                                                     | R8 rules, foreground services & CallKit/WidgetKit targets (`Stage 8`)      |
-| **TEC-016**     | `Partial (v0.1.0 -> S8)`  | `-mobile/plugins/withHardenedSecurity.ts` configures iOS ATS & `network_security_config.xml` (`cleartext: false`)                | iOS release signing & store binary validation (`Stage 8`)                  |
-| **TEC-021**     | `Partial (v0.1.0 -> S8)`  | `-desktop` Zod-validated IPC channels for `dialog`, `notify`, `updater`, `deeplink` (`src/preload/channels.ts`)                  | Live Electron auto-update feed, WebOTP & Expo native bindings (`Stage 8`)  |
-| **TEC-022**     | `Partial (v0.1.0 -> S7A)` | `pgvector` container image + `CREATE EXTENSION vector` in `infra/postgres/init/01-init.sql`                                      | `VECTOR(768)` HNSW tables & Reciprocal Rank Fusion RAG (`Stage 7A`)        |
-| **TEC-023**     | `Partial (v0.1.0 -> S8)`  | `PostGIS` installed (`postgresql-17-postgis-3`) + `CREATE EXTENSION postgis` in `01-init.sql`                                    | MapLibre spatial queries, `.ics`/RRULE, QR & Whisper STT (`Stage 8`)       |
+| ID              | Status                   | Live at Stage 7A (`v1.1.0`) (Code & Tests)                                                                        | Remaining Work & Target Stage                                              |
+| --------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **NFR-SEC-011** | `Partial (v0.1.0 -> S8)` | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"` (`mobile.test.ts`)                   | R8/ProGuard shrinking rules & WebView allowlist tests (`Stage 8`)          |
+| **TEC-019**     | `Partial (v0.5.0 -> S8)` | Live `/ads.txt` & `/app-ads.txt` served (`200 text/plain`) via `-gw` `AdsPolicyController` & Nginx                | Apple `apple-app-site-association` & Android `assetlinks.json` (`Stage 8`) |
+| **TEC-010**     | `Partial (v0.1.0 -> S8)` | `-mobile/plugins/withHardenedSecurity.ts` injects `PrivacyInfo.xcprivacy` & iOS encryption/tracking plist keys    | App Privacy / Data Safety inventory tables & review notes (`Stage 8`)      |
+| **TEC-011**     | `Partial (v0.1.0 -> S8)` | `-mobile/plugins/withHardenedSecurity.ts` sets `android:allowBackup="false"`                                      | R8 rules, foreground services & CallKit/WidgetKit targets (`Stage 8`)      |
+| **TEC-016**     | `Partial (v0.1.0 -> S8)` | `-mobile/plugins/withHardenedSecurity.ts` configures iOS ATS & `network_security_config.xml` (`cleartext: false`) | iOS release signing & store binary validation (`Stage 8`)                  |
+| **TEC-021**     | `Partial (v0.1.0 -> S8)` | `-desktop` Zod-validated IPC channels for `dialog`, `notify`, `updater`, `deeplink` (`src/preload/channels.ts`)   | Live Electron auto-update feed, WebOTP & Expo native bindings (`Stage 8`)  |
+| **TEC-023**     | `Partial (v0.1.0 -> S8)` | `PostGIS` installed (`postgresql-17-postgis-3`) + `CREATE EXTENSION postgis` in `01-init.sql`                     | MapLibre spatial queries, `.ics`/RRULE, QR & Whisper STT (`Stage 8`)       |
 
 ---
 
-## 3. Planned Requirements by Stage (`37` IDs — `S7A` through `S8`)
+## 3. Planned Requirements by Stage (`27` IDs — `S7B` through `S8`)
 
-All remaining requirements below belong exclusively to Phase 2 (`S7A`–`S8`), specified in `docs/requirements/` and designed in [`docs/design/`](../design/README.md) (**`0` Stage 6 items remain**):
+All remaining requirements below belong to Phase 2 (`S7B`–`S8`), specified in `docs/requirements/` and designed in [`docs/design/`](../design/README.md) (**`0` Stage 1–7A items remain**):
 
-| ID               | Category | Priority | Status          | Target Stage & Multi-Stage Notes                                    |
-| ---------------- | -------- | -------- | --------------- | ------------------------------------------------------------------- |
-| **FR-AUTH-005**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile biometric / PIN app lock                |
-| **FR-AUTH-008**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Native OS credential AutoFill & OTP read       |
-| **FR-AUTH-010**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Sign in with Apple iOS parity                  |
-| **FR-COMP-002**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile iOS ATT prompt & Android `AD_ID`        |
-| **FR-COMP-008**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Universal/App Links & deferred attribution     |
-| **FR-NOTF-004**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Live APNs & FCM mobile provider bindings       |
-| **FR-UX-009**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Native Share Sheets, Targets & Shortcuts       |
-| **FR-UX-013**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Geolocation, PostGIS radius search & maps      |
-| **FR-UX-014**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — RFC 5545 `.ics` export, RRULE & reminders      |
-| **FR-UX-015**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — WidgetKit, Android Glance & rich push actions  |
-| **FR-UX-018**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — QR generation & native camera scanner          |
-| **FR-UX-022**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Adaptive HLS/DASH playback, PiP & lock media   |
-| **FR-UX-025**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Platform-native haptic feedback patterns       |
-| **FR-UX-026**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Voice dictation & local Whisper STT            |
-| **FR-UX-028**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile nav stack & draft state restoration     |
-| **FR-RTC-001**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — Pre-call device lobby & audio fallback        |
-| **FR-RTC-002**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) Web/Desktop in-call; mobile screen-share S8     |
-| **FR-RTC-003**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — Multi-party SFU rooms & ICE restart           |
-| **FR-RTC-004**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — iOS CallKit/PushKit & Android Call UI          |
-| **FR-RTC-005**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — Call recording consent & active banner        |
-| **FR-AI-001**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — EU AI Act Art. 50 disclosure & provenance     |
-| **FR-AI-002**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — Inference subprocessor disclosure & purge     |
-| **FR-AI-003**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — HITL approval gate for AI write tool calls    |
-| **FR-AI-004**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — Tenant/ACL RAG citations & floor refusal      |
-| **FR-AI-005**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — SSE token streaming, stop/regen & feedback    |
-| **FR-AI-006**    | `FR`     | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — AI token/rate meters on `FR-BILL-007`         |
-| **FR-SUP-007**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Throttled SKStoreReview / Play In-App Review   |
-| **FR-SUP-009**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Signed Desktop update feed & prompt            |
-| **NFR-SEC-014**  | `NFR`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile switcher blur & Android `FLAG_SECURE`   |
-| **NFR-SEC-015**  | `NFR`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — AI prompt-injection & output safety suite     |
-| **NFR-PRV-002**  | `NFR`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — PII redaction & zero third-party AI training  |
-| **NFR-PERF-004** | `NFR`    | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — WebRTC `getStats()` QoS & adaptive bitrate    |
-| **NFR-OBS-004**  | `NFR`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — AI retrieval `Recall@k`/MRR & safety CI evals |
-| **ARC-012**      | `ARC`    | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — WebRTC signaling, `coturn` & LiveKit SFU      |
-| **ARC-013**      | `ARC`    | `Should` | `Planned (S7A)` | Stage 7A (`v1.1.0`) — Tenant-isolated AI/RAG & tool-call firewall   |
-| **TEC-018**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — TestFlight & Google Play CI release templates  |
-| **TEC-020**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — ASO metadata & dev cert renewal checklist      |
+| ID               | Category | Priority | Status          | Target Stage & Multi-Stage Notes                                   |
+| ---------------- | -------- | -------- | --------------- | ------------------------------------------------------------------ |
+| **FR-AUTH-005**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile biometric / PIN app lock               |
+| **FR-AUTH-008**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Native OS credential AutoFill & OTP read      |
+| **FR-AUTH-010**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Sign in with Apple iOS parity                 |
+| **FR-COMP-002**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile iOS ATT prompt & Android `AD_ID`       |
+| **FR-COMP-008**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Universal/App Links & deferred attribution    |
+| **FR-NOTF-004**  | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Live APNs & FCM mobile provider bindings      |
+| **FR-UX-009**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Native Share Sheets, Targets & Shortcuts      |
+| **FR-UX-013**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Geolocation, PostGIS radius search & maps     |
+| **FR-UX-014**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — RFC 5545 `.ics` export, RRULE & reminders     |
+| **FR-UX-015**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — WidgetKit, Android Glance & rich push actions |
+| **FR-UX-018**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — QR generation & native camera scanner         |
+| **FR-UX-022**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Adaptive HLS/DASH playback, PiP & lock media  |
+| **FR-UX-025**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Platform-native haptic feedback patterns      |
+| **FR-UX-026**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Voice dictation & local Whisper STT           |
+| **FR-UX-028**    | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile nav stack & draft state restoration    |
+| **FR-RTC-001**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — Pre-call device lobby & audio fallback       |
+| **FR-RTC-002**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) Web/Desktop in-call; mobile screen-share S8    |
+| **FR-RTC-003**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — Multi-party SFU rooms & ICE restart          |
+| **FR-RTC-004**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — iOS CallKit/PushKit & Android Call UI         |
+| **FR-RTC-005**   | `FR`     | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — Call recording consent & active banner       |
+| **FR-SUP-007**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Throttled SKStoreReview / Play In-App Review  |
+| **FR-SUP-009**   | `FR`     | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Signed Desktop update feed & prompt           |
+| **NFR-SEC-014**  | `NFR`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — Mobile switcher blur & Android `FLAG_SECURE`  |
+| **NFR-PERF-004** | `NFR`    | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — WebRTC `getStats()` QoS & adaptive bitrate   |
+| **ARC-012**      | `ARC`    | `Could`  | `Planned (S7B)` | Stage 7B (`v1.1.0`) — WebRTC signaling, `coturn` & LiveKit SFU     |
+| **TEC-018**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — TestFlight & Google Play CI release templates |
+| **TEC-020**      | `TEC`    | `Could`  | `Planned (S8)`  | Stage 8 (`v1.2.0`) — ASO metadata & dev cert renewal checklist     |
 
 ---
 
 ## 4. Maintenance Rule (Per-Stage Exit Gate)
 
-At the close of every roadmap stage (`S7A`–`S8`), update **both**:
+At the close of every roadmap stage (`S7B`–`S8`), update **both**:
 
 1. The `Status` column in [functional-requirements.md](./functional-requirements.md), [non-functional-requirements.md](./non-functional-requirements.md), and [architectural-technical-requirements.md](./architectural-technical-requirements.md).
 2. This tracker (`docs/requirements/implementation-status.md`) alongside the stage verification report in [`docs/design/`](../design/README.md).

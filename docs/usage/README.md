@@ -8,7 +8,7 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ## Table of Contents
 
-1. [What Is Available Today (`v1.0.0`)](#1-what-is-available-today-v100)
+1. [What Is Available Today (`v1.1.0-rc.1`)](#1-what-is-available-today-v110-rc1)
 2. [Prerequisites](#2-prerequisites)
 3. [Quickstart (5 Minutes)](#3-quickstart-5-minutes)
 4. [Services, Ports & Endpoints Reference](#4-services-ports--endpoints-reference)
@@ -20,14 +20,14 @@ For multi-submodule TypeScript development, native Electron/Expo clients, OpenAP
 
 ---
 
-## 1. What Is Available Today (`v1.0.0`)
+## 1. What Is Available Today (`v1.1.0-rc.1`)
 
-The project is currently at **Stage 6 (`v1.0.0` — Observability, Resilience & Production Ops — Core Portfolio Release)**:
+The project is currently at **Stage 7A (`v1.1.0-rc.1` — AI Assistant & Tenant-Isolated RAG)**:
 
-- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443` with HSTS + `Permissions-Policy`, Gzip, `limit_req` rate limiting, OWASP edge WAF blocking SQLi/XSS/LFI, `/_next/static/` immutable caching, and `wss://localhost:8443/ws`), Next.js 15 App Router SSR Web UI & PWA (`-web` with per-request nonce `Content-Security-Policy`, disabled public source maps, `/billing`, `/sw.js`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`), public NestJS + Fastify Gateway (`-gw` with Ed25519 JWKS verification, Prometheus `/metrics`, `426` force-update gate, outbound circuit breaker, `Idempotency-Key`, `ETag`/`If-Match`, WebSocket/SSE fanout, billing/webhook/SSV routes, `/ads.txt` & `/app-ads.txt`, RFC 8594 deprecation headers, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with feature flags & percentage rollouts, consent-gated analytics & PII-masked replays, `ffapp_retention` purge jobs, unified 9-state billing machine, usage-quota meters, signed test ad SSV, BullMQ workers, Postgres RLS, Argon2id, Mailpit SMTP with RFC 8058 headers & AES-256-GCM encryption), PgBouncer + PostgreSQL 17, Redis 7.4, MinIO, Mailpit, and opt-in OTel/Prometheus/Grafana SLO dashboards (`--profile observability`).
-- **Interactive Web & Desktop Capabilities Today:** Plans & Billing Policy ([https://localhost:8443/billing](https://localhost:8443/billing)), Public showcase ([https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)), Help & FAQ ([https://localhost:8443/help](https://localhost:8443/help)), Public Status ([https://localhost:8443/status](https://localhost:8443/status)), Legal & OSS routes (`/privacy`, `/terms`, `/imprint`, `/licenses`), System Admin Console ([https://localhost:8443/admin](https://localhost:8443/admin) with Users/Workspaces, Audit Logs, Moderation Queue, DLQ Replay, Feature Flags, Min Client Versions, Retention Purge & PII-masked Replays), **Plans, Quotas & Monetization (`BillingMonetizationPanel`)**, **Workspace Hub (`WorkspaceHubPanel`)**, **Notification Center**, **Compliance & Support Panel**, **Equal-Weight Cookie Consent Banner**, **Identity & Account Panel (`AuthAccountPanel`)**, and `/account-deletion`.
+- **Live End-to-End Stack:** Nginx TLS edge (`https://localhost:8443` with unbuffered `/api/v1/workspaces/*/ai/chat` SSE streaming, HSTS + `Permissions-Policy`, Gzip, `limit_req` rate limiting, OWASP edge WAF blocking SQLi/XSS/LFI, `/_next/static/` immutable caching, and `wss://localhost:8443/ws`), Next.js 15 App Router SSR Web UI & PWA (`-web` with per-request nonce `Content-Security-Policy`, disabled public source maps, `/billing`, `/sw.js`, `/robots.txt`, `/sitemap.xml`, `/manifest.webmanifest`), public NestJS + Fastify Gateway (`-gw` with SSE AI chat proxy, Ed25519 JWKS verification, Prometheus `/metrics`, `426` force-update gate, outbound circuit breaker, `Idempotency-Key`, `ETag`/`If-Match`, WebSocket/SSE fanout, billing/webhook/SSV routes, `/ads.txt` & `/app-ads.txt`, RFC 8594 deprecation headers, CSRF & Redis rate limits), isolated internal Business Logic (`-bl` with tenant-isolated `pgvector` HNSW + FTS RRF hybrid RAG, prompt-injection & PII redaction firewall, HITL write-tool approval, `ai_tokens` metering on `BillingService`, feature flags & percentage rollouts, consent-gated analytics & PII-masked replays, `ffapp_retention` purge jobs, unified 9-state billing machine, signed test ad SSV, BullMQ workers, Postgres RLS, Argon2id, Mailpit SMTP with RFC 8058 headers & AES-256-GCM encryption), PgBouncer + PostgreSQL 17, Redis 7.4, MinIO, Mailpit, and opt-in OTel/Prometheus/Grafana/Ollama profiles (`--profile observability`, `--profile ai`).
+- **Interactive Web & Desktop Capabilities Today:** Plans & Billing Policy ([https://localhost:8443/billing](https://localhost:8443/billing)), Public showcase ([https://localhost:8443/hub/linzer-public-showcase](https://localhost:8443/hub/linzer-public-showcase)), Help & FAQ ([https://localhost:8443/help](https://localhost:8443/help)), Public Status ([https://localhost:8443/status](https://localhost:8443/status)), Legal & OSS routes (`/privacy`, `/terms`, `/imprint`, `/licenses`), System Admin Console ([https://localhost:8443/admin](https://localhost:8443/admin) with Users/Workspaces, Audit Logs, Moderation Queue, DLQ Replay, Feature Flags, Min Client Versions, Retention Purge & PII-masked Replays), **AI Assistant & Tenant RAG (`AiAssistantPanel` with EU AI Act Art. 50 disclosure, SSE token stream + stop/regenerate, inline RAG citations, low-confidence refusal, HITL tool approvals & `+1`/`-1` feedback)**, **Plans, Quotas & Monetization (`BillingMonetizationPanel`)**, **Workspace Hub (`WorkspaceHubPanel`)**, **Notification Center**, **Compliance & Support Panel**, **Equal-Weight Cookie Consent Banner**, **Identity & Account Panel (`AuthAccountPanel`)**, and `/account-deletion`.
 - **Native Desktop, Mobile, Ops & Cloud Ready:** Hardened Electron 35 desktop client (`-desktop`), Expo SDK 52 React Native mobile client (`-mobile`), encrypted backup/restore drill (`./scripts/backup-restore-drill.sh` `< 60s`), private sourcemap archival (`./scripts/archive-sourcemaps.sh`), break-glass JWKS rotation ([break-glass-key-rotation.md](../operations/break-glass-key-rotation.md)), email deliverability docs ([email-deliverability.md](../operations/email-deliverability.md)), and Helm 3 umbrella chart + ArgoCD/Flux GitOps manifests (`-deploy`).
-- **Phase 2 Roadmap:** AI Assistant & Tenant RAG (`v1.1.0`), WebRTC Real-Time Rooms (`v1.1.0`), and native store release polish (`v1.2.0`) roll out across **Stage 7A – Stage 8** per [the Staged Roadmap](../plans/roadmap.md).
+- **Remaining Phase 2 Roadmap:** WebRTC Real-Time Rooms (**Stage 7B**, `v1.1.0`) and native store release polish (**Stage 8**, `v1.2.0`) per [the Staged Roadmap](../plans/roadmap.md).
 
 ---
 
@@ -84,7 +84,7 @@ This runs two steps automatically:
 ./run.sh seed
 ```
 
-Inside the `-bl` container, this executes `npx tsx scripts/migrate.ts` followed by `npx tsx scripts/seed.ts`, applying `0001_stage1_init.sql` through `0006_stage6_observability_ops.sql` and seeding the 6 reference personas, 2 workspaces, 3 starter items, 5 localized FAQ articles, status notices, 3 billing plans, feature flags, min client version config, and 2 legal documents. Running `./run.sh seed` multiple times is safe and idempotent.
+Inside the `-bl` container, this executes `npx tsx scripts/migrate.ts` followed by `npx tsx scripts/seed.ts`, applying `0001_stage1_init.sql` through `0007_stage7a_ai_rag.sql` and seeding the 6 reference personas, 2 workspaces, 3 starter items (with hybrid RAG `document_chunks`), 5 localized FAQ articles, status notices, 3 billing plans, feature flags (`ai_rag_enabled` active), min client version config, and 2 legal documents. Running `./run.sh seed` multiple times is safe and idempotent.
 
 ### 3.5 Open the Application
 
@@ -278,7 +278,7 @@ When complete, check Prometheus at [http://127.0.0.1:9090](http://127.0.0.1:9090
 
 All configurable runtime variables live in [`.env.example`](../../.env.example). Create `.env` in the repository root if you need non-default values:
 
-- **App Runtime:** `NODE_ENV` (`development`), `APP_VERSION` (`0.5.0`), `LOG_LEVEL` (`info`), `MIN_AGE_COPPA` (`13`), `MIN_AGE_GDPR_K` (`16`).
+- **App Runtime:** `NODE_ENV` (`development`), `APP_VERSION` (`1.1.0-rc.1`), `LOG_LEVEL` (`info`), `MIN_AGE_COPPA` (`13`), `MIN_AGE_GDPR_K` (`16`).
 - **Host Port Overrides (bound to `127.0.0.1`):** `HTTPS_PORT` (`8443`), `WEB_PORT` (`3000`), `GATEWAY_PORT` (`4000`), `POSTGRES_PORT` (`5432`), `PGBOUNCER_PORT` (`6432`), `REDIS_PORT` (`6379`), `MINIO_API_PORT` (`9000`), `MINIO_CONSOLE_PORT` (`9001`), `MAILPIT_UI_PORT` (`8025`), `MAILPIT_SMTP_PORT` (`1025`), `GRAFANA_PORT` (`3001`), `PROMETHEUS_PORT` (`9090`), `OLLAMA_PORT` (`11434`), `LIVEKIT_PORT` (`7880`), `TURN_PORT` (`3478`).
 - **PostgreSQL & PgBouncer:**
   - `POSTGRES_DB` (`ffapp`), `POSTGRES_USER` (`ffapp`), `POSTGRES_PASSWORD` (`ffapp_dev_secret`) — superuser credentials used for migrations (`DATABASE_ADMIN_URL`).
