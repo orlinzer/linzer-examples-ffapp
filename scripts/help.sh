@@ -10,15 +10,16 @@ echo "Available commands:"
 echo "-------------------"
 
 for script in "$SCRIPTS_DIR"/*.sh; do
-  [ -e "$script" ] || continue
-  cmd_name=$(basename "$script" .sh)
-  desc=$(sed -n 's/^# DESC:[[:space:]]*//p' "$script" | head -n 1)
+    [ -e "$script" ] || continue
 
-  if [ -n "$desc" ]; then
-    printf "  %-18s %s\n" "$cmd_name" "$desc"
-  else
-    printf "  %-18s\n" "$cmd_name"
-  fi
+    cmd_name="$(basename "$script" .sh)"
+    desc="$(grep -m 1 '^# DESC:' "$script" | sed 's/^# DESC:[[:space:]]*//' || true)"
+
+    if [ -n "$desc" ]; then
+        printf "  %-18s %s\n" "$cmd_name" "$desc"
+    else
+        printf "  %-18s\n" "$cmd_name"
+    fi
 done
 
 echo ""
